@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>VEIL OF MOON — 회원가입</title>
+    <meta content="dark light" name="color-scheme"/>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;500;700&display=swap" rel="stylesheet"/>
+    <style>
+    :root {
+        --bg-0: #121119;
+        --bg-1: #171621;
+        --bg-2: #1c1b27;
+        --surface: #1f1e2b;
+        --line: #2a2836;
+        --text: #e8dcc6;
+        --muted: #bfb6a3;
+        --primary: #b48c56;
+        --accent: #8f3232;
+        --success: #4a9b4a;
+        --error: #d44545;
+        --warning: #d4a574;
+        --radius-xl: 24px;
+        --radius-lg: 18px;
+        --radius-md: 14px;
+        --shadow-1: 0 8px 20px rgba(0, 0, 0, .28);
+        --shadow-2: 0 16px 40px rgba(0, 0, 0, .35);
+        --gap-1: 1rem;
+        --gap-2: 1.5rem;
+        --gap-3: 2.5rem;
+        --gap-4: 4rem;
+        --container: 500px;
+        --speed: 220ms;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif;
+        color: var(--text);
+        background: radial-gradient(1200px 800px at 10% -10%, rgba(180, 140, 86, .08), transparent 60%), 
+                    radial-gradient(1200px 800px at 110% 10%, rgba(143, 50, 50, .06), transparent 60%), 
+                    linear-gradient(180deg, var(--bg-0), var(--bg-1) 40%, var(--bg-2));
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    .container {
+        max-width: var(--container);
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: saturate(140%) blur(10px);
+        background: linear-gradient(180deg, rgba(25, 24, 35, .7), rgba(25, 24, 35, .35));
+        border-bottom: 1px solid rgba(180, 140, 86, .15);
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px 0;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .logo {
+        font-family: "Noto Serif KR", Georgia, serif;
+        font-weight: 500;
+        letter-spacing: .02em;
+        color: var(--text);
+        font-size: 20px;
+        text-decoration: none;
+        transition: color var(--speed) ease;
+    }
+
+    .logo:hover {
+        color: var(--primary);
+    }
+
+    /* Main Content */
+    main {
+        padding: var(--gap-3) 0;
+    }
+
+    .register-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border-radius: var(--radius-lg);
+        padding: var(--gap-3);
+        box-shadow: var(--shadow-2);
+        text-align: center;
+        margin-bottom: var(--gap-2);
+    }
+
+    .register-header {
+        margin-bottom: var(--gap-3);
+    }
+
+    .register-title {
+        font-family: "Noto Serif KR", Georgia, serif;
+        font-weight: 300;
+        letter-spacing: .08em;
+        font-size: clamp(28px, 5vw, 36px);
+        color: var(--text);
+        margin-bottom: 8px;
+    }
+
+    .register-subtitle {
+        font-size: 16px;
+        color: var(--muted);
+        margin: 0;
+    }
+
+    /* Form Elements */
+    .form-section {
+        margin-bottom: var(--gap-2);
+    }
+
+    .section-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: var(--gap-1);
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .section-title::before {
+        content: "✨";
+        font-size: 16px;
+    }
+
+    .form-group {
+        margin-bottom: var(--gap-1);
+        text-align: left;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--gap-1);
+    }
+
+    label {
+        display: block;
+        font-weight: 500;
+        color: var(--text);
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    .required {
+        color: var(--accent);
+    }
+
+    input[type="email"], 
+    input[type="password"], 
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"],
+    select {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        font-size: 16px;
+        transition: all var(--speed) ease;
+        backdrop-filter: blur(10px);
+    }
+
+    input:focus, select:focus {
+        outline: none;
+        border-color: var(--primary);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 0 2px rgba(180, 140, 86, 0.2);
+    }
+
+    input::placeholder {
+        color: var(--muted);
+    }
+
+    /* Password Field */
+    .password-field {
+        position: relative;
+    }
+
+    .password-toggle {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 18px;
+        transition: color var(--speed) ease;
+    }
+
+    .password-toggle:hover {
+        color: var(--primary);
+    }
+
+    /* Password Strength */
+    .password-strength {
+        margin-top: 8px;
+        font-size: 12px;
+    }
+
+    .strength-bar {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 4px;
+    }
+
+    .strength-segment {
+        height: 4px;
+        flex: 1;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 2px;
+        transition: background-color var(--speed) ease;
+    }
+
+    .strength-segment.active.weak {
+        background-color: var(--error);
+    }
+
+    .strength-segment.active.medium {
+        background-color: var(--warning);
+    }
+
+    .strength-segment.active.strong {
+        background-color: var(--success);
+    }
+
+    .strength-text {
+        color: var(--muted);
+    }
+
+    .strength-text.weak {
+        color: var(--error);
+    }
+
+    .strength-text.medium {
+        color: var(--warning);
+    }
+
+    .strength-text.strong {
+        color: var(--success);
+    }
+
+    /* Agreement Checkboxes */
+    .agreement-section {
+        text-align: left;
+        margin: var(--gap-2) 0;
+    }
+
+    .agreement-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 12px;
+        padding: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.03);
+        transition: all var(--speed) ease;
+    }
+
+    .agreement-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(180, 140, 86, 0.3);
+    }
+
+    .agreement-item.checked {
+        background: rgba(180, 140, 86, 0.1);
+        border-color: var(--primary);
+    }
+
+    .agreement-item input[type="checkbox"] {
+        width: auto;
+        margin: 0;
+        margin-top: 2px;
+        accent-color: var(--primary);
+    }
+
+    .agreement-text {
+        flex: 1;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .agreement-link {
+        color: var(--primary);
+        text-decoration: none;
+        transition: color var(--speed) ease;
+    }
+
+    .agreement-link:hover {
+        color: var(--text);
+        text-decoration: underline;
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 16px 28px;
+        border: none;
+        border-radius: var(--radius-md);
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all var(--speed) ease;
+        text-decoration: none;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        width: 100%;
+    }
+
+    .btn-primary {
+        background: rgba(180, 140, 86, 0.4);
+        border: 1px solid rgba(180, 140, 86, 0.6);
+        color: #fff;
+        box-shadow: var(--shadow-1);
+    }
+
+    .btn-primary:hover {
+        background: rgba(180, 140, 86, 0.6);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-2);
+    }
+
+    .btn-primary:disabled {
+        background: rgba(180, 140, 86, 0.2);
+        border-color: rgba(180, 140, 86, 0.3);
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+
+    .btn-secondary {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--text);
+        margin-top: var(--gap-1);
+    }
+
+    .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Divider */
+    .divider {
+        display: flex;
+        align-items: center;
+        margin: var(--gap-2) 0;
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    .divider::before,
+    .divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .divider::before {
+        margin-right: 16px;
+    }
+
+    .divider::after {
+        margin-left: 16px;
+    }
+
+    /* Social Login */
+    .social-login {
+        display: grid;
+        gap: 12px;
+        margin-bottom: var(--gap-2);
+    }
+
+    .social-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 14px;
+        transition: all var(--speed) ease;
+    }
+
+    .social-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-1px);
+    }
+
+    /* Messages */
+    .error-message, .success-message {
+        display: none;
+        border-radius: var(--radius-md);
+        padding: 12px 16px;
+        margin-bottom: var(--gap-2);
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .error-message {
+        background: rgba(212, 69, 69, 0.1);
+        border: 1px solid rgba(212, 69, 69, 0.3);
+        color: var(--error);
+    }
+
+    .success-message {
+        background: rgba(74, 155, 74, 0.1);
+        border: 1px solid rgba(74, 155, 74, 0.3);
+        color: var(--success);
+    }
+
+    .error-message.show, .success-message.show {
+        display: block;
+    }
+
+    /* Footer Links */
+    .auth-footer {
+        margin-top: var(--gap-2);
+        text-align: center;
+        font-size: 14px;
+        color: var(--muted);
+    }
+
+    .auth-footer a {
+        color: var(--primary);
+        text-decoration: none;
+        transition: color var(--speed) ease;
+    }
+
+    .auth-footer a:hover {
+        color: var(--text);
+        text-decoration: underline;
+    }
+
+    /* Loading State */
+    .loading {
+        opacity: 0.7;
+        pointer-events: none;
+    }
+
+    .spinner {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .container {
+            padding: 0 12px;
+        }
+        
+        .register-card {
+            padding: var(--gap-2);
+        }
+        
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <p><a href="claud.html">← 메인으로 돌아가기</a></p>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="register-card">
+                <div class="register-header">
+                    <h1 class="register-title">새로운 이야기의 시작</h1>
+                    <p class="register-subtitle">당신만의 특별한 계정을 만들어보세요</p>
+                </div>
+
+                <div class="error-message" id="errorMessage"></div>
+                <div class="success-message" id="successMessage">
+                    🎭 회원가입이 완료되었습니다! 이메일 인증 후 로그인하세요.
+                </div>
+
+                <form id="registerForm">
+                    <!-- 기본 정보 -->
+                    <div class="form-section">
+                        <h3 class="section-title">기본 정보</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">이름 <span class="required">*</span></label>
+                                <input type="text" id="firstName" name="firstName" required placeholder="이름">
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">성 <span class="required">*</span></label>
+                                <input type="text" id="lastName" name="lastName" required placeholder="성">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="nickname">닉네임 <span class="required">*</span></label>
+                            <input type="text" id="nickname" name="nickname" required placeholder="달의 장막에서 사용할 닉네임">
+                        </div>
+                    </div>
+
+                    <!-- 연락처 정보 -->
+                    <div class="form-section">
+                        <h3 class="section-title">연락처 정보</h3>
+                        <div class="form-group">
+                            <label for="email">이메일 <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required placeholder="your@email.com" autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">전화번호 <span class="required">*</span></label>
+                            <input type="tel" id="phone" name="phone" required placeholder="010-0000-0000">
+                        </div>
+                    </div>
+
+                    <!-- 비밀번호 설정 -->
+                    <div class="form-section">
+                        <h3 class="section-title">비밀번호 설정</h3>
+                        <div class="form-group">
+                            <label for="password">비밀번호 <span class="required">*</span></label>
+                            <div class="password-field">
+                                <input type="password" id="password" name="password" required placeholder="8자 이상의 비밀번호">
+                                <button type="button" class="password-toggle" id="passwordToggle">👁️</button>
+                            </div>
+                            <div class="password-strength" id="passwordStrength">
+                                <div class="strength-bar">
+                                    <div class="strength-segment"></div>
+                                    <div class="strength-segment"></div>
+                                    <div class="strength-segment"></div>
+                                    <div class="strength-segment"></div>
+                                </div>
+                                <div class="strength-text">비밀번호 강도</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">비밀번호 확인 <span class="required">*</span></label>
+                            <div class="password-field">
+                                <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="비밀번호를 다시 입력하세요">
+                                <button type="button" class="password-toggle" id="confirmPasswordToggle">👁️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 추가 정보 -->
+                    <div class="form-section">
+                        <h3 class="section-title">추가 정보 (선택)</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="birthdate">생년월일</label>
+                                <input type="date" id="birthdate" name="birthdate">
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">성별</label>
+                                <select id="gender" name="gender">
+                                    <option value="">선택하지 않음</option>
+                                    <option value="male">남성</option>
+                                    <option value="female">여성</option>
+                                    <option value="other">기타</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 이용약관 동의 -->
+                    <div class="agreement-section">
+                        <div class="agreement-item">
+                            <input type="checkbox" id="termsRequired" name="terms" value="required" required>
+                            <div class="agreement-text">
+                                <a href="#" class="agreement-link">이용약관</a> 및 <a href="#" class="agreement-link">개인정보처리방침</a>에 동의합니다 <span class="required">*</span>
+                            </div>
+                        </div>
+                        <div class="agreement-item">
+                            <input type="checkbox" id="marketing" name="marketing" value="marketing">
+                            <div class="agreement-text">
+                                마케팅 정보 수신에 동의합니다 (이벤트, 할인 정보 등)
+                            </div>
+                        </div>
+                        <div class="agreement-item">
+                            <input type="checkbox" id="newsletter" name="newsletter" value="newsletter">
+                            <div class="agreement-text">
+                                달의 장막 뉴스레터 구독에 동의합니다
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="registerBtn">
+                        <span id="registerBtnText">✨ 계정 만들기</span>
+                        <span id="registerBtnSpinner" class="spinner" style="display: none;"></span>
+                    </button>
+                </form>
+
+                <div class="divider">또는</div>
+
+                <div class="social-login">
+                    <a href="#" class="social-btn" id="googleRegister">
+                        <span>🌐</span>
+                        <span>Google로 가입하기</span>
+                    </a>
+                    <a href="#" class="social-btn" id="kakaoRegister">
+                        <span>💬</span>
+                        <span>카카오로 가입하기</span>
+                    </a>
+                </div>
+
+                <div class="auth-footer">
+                    <p>이미 계정이 있으신가요? <a href="login.html">로그인</a></p>
+                    <p><a href="claud.html">← 메인으로 돌아가기</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // DOM Elements
+        const registerForm = document.getElementById('registerForm');
+        const registerBtn = document.getElementById('registerBtn');
+        const registerBtnText = document.getElementById('registerBtnText');
+        const registerBtnSpinner = document.getElementById('registerBtnSpinner');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const passwordToggle = document.getElementById('passwordToggle');
+        const confirmPasswordToggle = document.getElementById('confirmPasswordToggle');
+        const passwordStrength = document.getElementById('passwordStrength');
+
+        // Password Toggle Functionality
+        passwordToggle.addEventListener('click', function() {
+            togglePassword(passwordInput, this);
+        });
+
+        confirmPasswordToggle.addEventListener('click', function() {
+            togglePassword(confirmPasswordInput, this);
+        });
+
+        function togglePassword(input, button) {
+            const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+            input.setAttribute('type', type);
+            button.textContent = type === 'password' ? '👁️' : '🙈';
+        }
+
+        // Password Strength Checker
+        passwordInput.addEventListener('input', function() {
+            checkPasswordStrength(this.value);
+        });
+
+        function checkPasswordStrength(password) {
+            const segments = passwordStrength.querySelectorAll('.strength-segment');
+            const strengthText = passwordStrength.querySelector('.strength-text');
+            
+            // Reset segments
+            segments.forEach(segment => {
+                segment.classList.remove('active', 'weak', 'medium', 'strong');
+            });
+            
+            if (password.length === 0) {
+                strengthText.textContent = '비밀번호 강도';
+                strengthText.className = 'strength-text';
+                return;
+            }
+            
+            let score = 0;
+            
+            // Length check
+            if (password.length >= 8) score++;
+            if (password.length >= 12) score++;
+            
+            // Character variety checks
+            if (/[a-z]/.test(password)) score++;
+            if (/[A-Z]/.test(password)) score++;
+            if (/[0-9]/.test(password)) score++;
+            if (/[^A-Za-z0-9]/.test(password)) score++;
+            
+            // Determine strength
+            let strength, strengthClass;
+            if (score <= 2) {
+                strength = '약함';
+                strengthClass = 'weak';
+            } else if (score <= 4) {
+                strength = '보통';
+                strengthClass = 'medium';
+            } else {
+                strength = '강함';
+                strengthClass = 'strong';
+            }
+            
+            // Update UI
+            const activeSegments = Math.min(Math.ceil(score / 2), 4);
+            for (let i = 0; i < activeSegments; i++) {
+                segments[i].classList.add('active', strengthClass);
+            }
+            
+            strengthText.textContent = `비밀번호 강도: ${strength}`;
+            strengthText.className = `strength-text ${strengthClass}`;
+        }
+
+        // Agreement Checkbox Styling
+        document.querySelectorAll('.agreement-item input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const item = this.closest('.agreement-item');
+                if (this.checked) {
+                    item.classList.add('checked');
+                } else {
+                    item.classList.remove('checked');
+                }
+            });
+        });
+
+        // Phone Number Formatting
+        document.getElementById('phone').addEventListener('input', function() {
+            let value = this.value.replace(/\D/g, '');
+            if (value.length >= 11) {
+                value = value.substring(0, 11);
+                value = value.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3');
+            } else if (value.length >= 7) {
+                value = value.replace(/(\d{3})(\d{4})(\d*)/, '$1-$2-$3');
+            } else if (value.length >= 3) {
+                value = value.replace(/(\d{3})(\d*)/, '$1-$2');
+            }
+            this.value = value;
+        });
+
+        // Form Submission
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Hide any existing messages
+            errorMessage.classList.remove('show');
+            successMessage.classList.remove('show');
+            
+            // Validation
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Basic validation
+            if (!data.firstName || !data.lastName || !data.nickname || !data.email || !data.password || !data.confirmPassword) {
+                showError('필수 항목을 모두 입력해주세요.');
+                return;
+            }
+            
+            // Email validation
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+                showError('올바른 이메일 형식을 입력해주세요.');
+                return;
+            }
+            
+            // Password validation
+            if (data.password.length < 8) {
+                showError('비밀번호는 8자 이상이어야 합니다.');
+                return;
+            }
+            
+            if (data.password !== data.confirmPassword) {
+                showError('비밀번호가 일치하지 않습니다.');
+                return;
+            }
+            
+            // Terms agreement check
+            if (!document.getElementById('termsRequired').checked) {
+                showError('이용약관에 동의해주세요.');
+                return;
+            }
+            
+            // Show loading state
+            setLoading(true);
+            
+            // Simulate registration API call
+            setTimeout(() => {
+                setLoading(false);
+                
+                // Simulate success
+                showSuccess();
+                
+                // Redirect to login after 3 seconds
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 3000);
+            }, 2500);
+        });
+
+        // Social Registration Handlers
+        document.getElementById('googleRegister').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Google 회원가입 기능은 준비 중입니다.');
+        });
+
+        document.getElementById('kakaoRegister').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('카카오 회원가입 기능은 준비 중입니다.');
+        });
+
+        // Helper Functions
+        function setLoading(loading) {
+            if (loading) {
+                registerBtn.disabled = true;
+                registerBtn.classList.add('loading');
+                registerBtnText.style.display = 'none';
+                registerBtnSpinner.style.display = 'inline-block';
+            } else {
+                registerBtn.disabled = false;
+                registerBtn.classList.remove('loading');
+                registerBtnText.style.display = 'inline';
+                registerBtnSpinner.style.display = 'none';
+            }
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+            successMessage.classList.remove('show');
+            
+            // Scroll to error message
+            errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function showSuccess() {
+            successMessage.classList.add('show');
+            errorMessage.classList.remove('show');
+            
+            // Hide form
+            registerForm.style.display = 'none';
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Real-time email validation
+        document.getElementById('email').addEventListener('blur', function() {
+            const email = this.value;
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                this.style.borderColor = 'var(--error)';
+                this.style.boxShadow = '0 0 0 2px rgba(212, 69, 69, 0.2)';
+            } else {
+                this.style.borderColor = '';
+                this.style.boxShadow = '';
+            }
+        });
+
+        // Real-time password confirmation
+        confirmPasswordInput.addEventListener('input', function() {
+            const password = passwordInput.value;
+            const confirmPassword = this.value;
+            
+            if (confirmPassword && password !== confirmPassword) {
+                this.style.borderColor = 'var(--error)';
+                this.style.boxShadow = '0 0 0 2px rgba(212, 69, 69, 0.2)';
+            } else {
+                this.style.borderColor = '';
+                this.style.boxShadow = '';
+            }
+        });
+
+        // Nickname availability check (mock)
+        document.getElementById('nickname').addEventListener('blur', function() {
+            const nickname = this.value.trim();
+            if (nickname.length < 2) {
+                this.style.borderColor = 'var(--error)';
+                this.style.boxShadow = '0 0 0 2px rgba(212, 69, 69, 0.2)';
+            } else if (nickname.length >= 2) {
+                // Mock availability check
+                const unavailableNicknames = ['admin', 'test', 'user', 'moon', 'veil'];
+                if (unavailableNicknames.includes(nickname.toLowerCase())) {
+                    this.style.borderColor = 'var(--warning)';
+                    this.style.boxShadow = '0 0 0 2px rgba(212, 165, 116, 0.2)';
+                } else {
+                    this.style.borderColor = 'var(--success)';
+                    this.style.boxShadow = '0 0 0 2px rgba(74, 155, 74, 0.2)';
+                }
+            }
+        });
+
+        // Terms and policy links
+        document.querySelectorAll('.agreement-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const linkText = this.textContent;
+                alert(`${linkText} 페이지는 준비 중입니다.`);
+            });
+        });
+
+        // Auto-focus first input on page load
+        window.addEventListener('load', function() {
+            document.getElementById('firstName').focus();
+        });
+
+        // Prevent form submission on Enter in individual fields
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    // Move to next input
+                    const inputs = Array.from(document.querySelectorAll('input, select'));
+                    const currentIndex = inputs.indexOf(this);
+                    const nextInput = inputs[currentIndex + 1];
+                    if (nextInput) {
+                        nextInput.focus();
+                    }
+                }
+            });
+        });
+
+        // Form auto-save to localStorage (optional)
+        const formInputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select');
+        
+        formInputs.forEach(input => {
+            // Load saved data
+            const savedValue = localStorage.getItem(`register_${input.name}`);
+            if (savedValue && input.type !== 'password') {
+                input.value = savedValue;
+            }
+            
+            // Save data on change
+            input.addEventListener('input', function() {
+                if (this.type !== 'password') {
+                    localStorage.setItem(`register_${this.name}`, this.value);
+                }
+            });
+        });
+
+        // Clear saved data on successful submission
+        function clearSavedData() {
+            formInputs.forEach(input => {
+                localStorage.removeItem(`register_${input.name}`);
+            });
+        }
+
+        // Add clear saved data to success handler
+        const originalShowSuccess = showSuccess;
+        showSuccess = function() {
+            clearSavedData();
+            originalShowSuccess();
+        };

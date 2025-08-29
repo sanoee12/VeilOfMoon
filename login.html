@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>VEIL OF MOON — 로그인</title>
+    <meta content="dark light" name="color-scheme"/>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;500;700&display=swap" rel="stylesheet"/>
+    <style>
+    :root {
+        --bg-0: #121119;
+        --bg-1: #171621;
+        --bg-2: #1c1b27;
+        --surface: #1f1e2b;
+        --line: #2a2836;
+        --text: #e8dcc6;
+        --muted: #bfb6a3;
+        --primary: #b48c56;
+        --accent: #8f3232;
+        --success: #4a9b4a;
+        --error: #d44545;
+        --radius-xl: 24px;
+        --radius-lg: 18px;
+        --radius-md: 14px;
+        --shadow-1: 0 8px 20px rgba(0, 0, 0, .28);
+        --shadow-2: 0 16px 40px rgba(0, 0, 0, .35);
+        --gap-1: 1rem;
+        --gap-2: 1.5rem;
+        --gap-3: 2.5rem;
+        --gap-4: 4rem;
+        --container: 400px;
+        --speed: 220ms;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif;
+        color: var(--text);
+        background: radial-gradient(1200px 800px at 10% -10%, rgba(180, 140, 86, .08), transparent 60%), 
+                    radial-gradient(1200px 800px at 110% 10%, rgba(143, 50, 50, .06), transparent 60%), 
+                    linear-gradient(180deg, var(--bg-0), var(--bg-1) 40%, var(--bg-2));
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow-x: hidden;
+    }
+
+    .container {
+        max-width: var(--container);
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        backdrop-filter: saturate(140%) blur(10px);
+        background: linear-gradient(180deg, rgba(25, 24, 35, .7), rgba(25, 24, 35, .35));
+        border-bottom: 1px solid rgba(180, 140, 86, .15);
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px 0;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .logo {
+        font-family: "Noto Serif KR", Georgia, serif;
+        font-weight: 500;
+        letter-spacing: .02em;
+        color: var(--text);
+        font-size: 20px;
+        text-decoration: none;
+        transition: color var(--speed) ease;
+    }
+
+    .logo:hover {
+        color: var(--primary);
+    }
+
+    /* Login Card */
+    .login-wrapper {
+        width: 100%;
+        padding: var(--gap-4) 0;
+    }
+
+    .login-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border-radius: var(--radius-lg);
+        padding: var(--gap-3);
+        box-shadow: var(--shadow-2);
+        text-align: center;
+    }
+
+    .login-header {
+        margin-bottom: var(--gap-3);
+    }
+
+    .login-title {
+        font-family: "Noto Serif KR", Georgia, serif;
+        font-weight: 300;
+        letter-spacing: .08em;
+        font-size: clamp(28px, 5vw, 36px);
+        color: var(--text);
+        margin-bottom: 8px;
+    }
+
+    .login-subtitle {
+        font-size: 16px;
+        color: var(--muted);
+        margin: 0;
+    }
+
+    /* Form Elements */
+    .form-group {
+        margin-bottom: var(--gap-2);
+        text-align: left;
+    }
+
+    label {
+        display: block;
+        font-weight: 500;
+        color: var(--text);
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    .required {
+        color: var(--accent);
+    }
+
+    input[type="email"], 
+    input[type="password"], 
+    input[type="text"] {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        font-size: 16px;
+        transition: all var(--speed) ease;
+        backdrop-filter: blur(10px);
+    }
+
+    input[type="email"]:focus, 
+    input[type="password"]:focus, 
+    input[type="text"]:focus {
+        outline: none;
+        border-color: var(--primary);
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 0 2px rgba(180, 140, 86, 0.2);
+    }
+
+    input::placeholder {
+        color: var(--muted);
+    }
+
+    /* Password Toggle */
+    .password-field {
+        position: relative;
+    }
+
+    .password-toggle {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 18px;
+        transition: color var(--speed) ease;
+    }
+
+    .password-toggle:hover {
+        color: var(--primary);
+    }
+
+    /* Remember Me */
+    .form-options {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: var(--gap-2);
+        font-size: 14px;
+    }
+
+    .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        color: var(--muted);
+        transition: color var(--speed) ease;
+    }
+
+    .remember-me:hover {
+        color: var(--text);
+    }
+
+    .remember-me input[type="checkbox"] {
+        width: auto;
+        margin: 0;
+        accent-color: var(--primary);
+    }
+
+    .forgot-password {
+        color: var(--primary);
+        text-decoration: none;
+        transition: all var(--speed) ease;
+    }
+
+    .forgot-password:hover {
+        color: var(--text);
+        text-decoration: underline;
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 16px 28px;
+        border: none;
+        border-radius: var(--radius-md);
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all var(--speed) ease;
+        text-decoration: none;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        width: 100%;
+    }
+
+    .btn-primary {
+        background: rgba(180, 140, 86, 0.4);
+        border: 1px solid rgba(180, 140, 86, 0.6);
+        color: #fff;
+        box-shadow: var(--shadow-1);
+    }
+
+    .btn-primary:hover {
+        background: rgba(180, 140, 86, 0.6);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-2);
+    }
+
+    .btn-primary:disabled {
+        background: rgba(180, 140, 86, 0.2);
+        border-color: rgba(180, 140, 86, 0.3);
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+
+    .btn-secondary {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--text);
+        margin-top: var(--gap-1);
+    }
+
+    .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Divider */
+    .divider {
+        display: flex;
+        align-items: center;
+        margin: var(--gap-2) 0;
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    .divider::before,
+    .divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .divider::before {
+        margin-right: 16px;
+    }
+
+    .divider::after {
+        margin-left: 16px;
+    }
+
+    /* Social Login */
+    .social-login {
+        display: grid;
+        gap: 12px;
+        margin-bottom: var(--gap-2);
+    }
+
+    .social-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 14px;
+        transition: all var(--speed) ease;
+    }
+
+    .social-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-1px);
+    }
+
+    /* Footer Links */
+    .auth-footer {
+        margin-top: var(--gap-3);
+        text-align: center;
+        font-size: 14px;
+        color: var(--muted);
+    }
+
+    .auth-footer a {
+        color: var(--primary);
+        text-decoration: none;
+        transition: color var(--speed) ease;
+    }
+
+    .auth-footer a:hover {
+        color: var(--text);
+        text-decoration: underline;
+    }
+
+    /* Error Message */
+    .error-message {
+        display: none;
+        background: rgba(212, 69, 69, 0.1);
+        border: 1px solid rgba(212, 69, 69, 0.3);
+        border-radius: var(--radius-md);
+        padding: 12px 16px;
+        margin-bottom: var(--gap-2);
+        font-size: 14px;
+        color: var(--error);
+        text-align: center;
+    }
+
+    .error-message.show {
+        display: block;
+    }
+
+    /* Success Message */
+    .success-message {
+        display: none;
+        background: rgba(74, 155, 74, 0.1);
+        border: 1px solid rgba(74, 155, 74, 0.3);
+        border-radius: var(--radius-md);
+        padding: 12px 16px;
+        margin-bottom: var(--gap-2);
+        font-size: 14px;
+        color: var(--success);
+        text-align: center;
+    }
+
+    .success-message.show {
+        display: block;
+    }
+
+    /* Loading State */
+    .loading {
+        opacity: 0.7;
+        pointer-events: none;
+    }
+
+    .spinner {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+        .container {
+            padding: 0 12px;
+        }
+        
+        .login-card {
+            padding: var(--gap-2);
+        }
+        
+        .form-options {
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-start;
+        }
+    }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="claud.html" class="logo">VEIL OF MOON</a>
+        </nav>
+    </header>
+
+    <main class="login-wrapper">
+        <div class="container">
+            <div class="login-card">
+                <div class="login-header">
+                    <h1 class="login-title">달의 장막으로 돌아오기</h1>
+                    <p class="login-subtitle">당신의 이야기가 이어집니다</p>
+                </div>
+
+                <div class="error-message" id="errorMessage">
+                    잘못된 이메일 또는 비밀번호입니다.
+                </div>
+
+                <div class="success-message" id="successMessage">
+                    🌙 환영합니다! 잠시 후 메인 페이지로 이동합니다.
+                </div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">이메일 <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="your@email.com" autocomplete="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">비밀번호 <span class="required">*</span></label>
+                        <div class="password-field">
+                            <input type="password" id="password" name="password" required placeholder="비밀번호를 입력하세요" autocomplete="current-password">
+                            <button type="button" class="password-toggle" id="passwordToggle">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" name="remember" id="remember">
+                            <span>로그인 상태 유지</span>
+                        </label>
+                        <a href="#" class="forgot-password" id="forgotPassword">비밀번호 찾기</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="loginBtn">
+                        <span id="loginBtnText">🌙 로그인</span>
+                        <span id="loginBtnSpinner" class="spinner" style="display: none;"></span>
+                    </button>
+                </form>
+
+                <div class="divider">또는</div>
+
+                <div class="social-login">
+                    <a href="#" class="social-btn" id="googleLogin">
+                        <span>🌐</span>
+                        <span>Google로 계속하기</span>
+                    </a>
+                    <a href="#" class="social-btn" id="kakaoLogin">
+                        <span>💬</span>
+                        <span>카카오로 계속하기</span>
+                    </a>
+                </div>
+
+                <a href="register.html" class="btn btn-secondary">
+                    ✨ 새로운 계정 만들기
+                </a>
+
+                <div class="auth-footer">
+                    <p>계정이 없으신가요? <a href="register.html">회원가입</a></p>
+                    <p><a href="claud.html">← 메인으로 돌아가기</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // DOM Elements
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginBtnText = document.getElementById('loginBtnText');
+        const loginBtnSpinner = document.getElementById('loginBtnSpinner');
+        const passwordToggle = document.getElementById('passwordToggle');
+        const passwordInput = document.getElementById('password');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const forgotPassword = document.getElementById('forgotPassword');
+
+        // Password Toggle Functionality
+        passwordToggle.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.textContent = type === 'password' ? '👁️' : '🙈';
+        });
+
+        // Form Submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Hide any existing messages
+            errorMessage.classList.remove('show');
+            successMessage.classList.remove('show');
+            
+            // Get form data
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            
+            // Basic validation
+            if (!email || !password) {
+                showError('이메일과 비밀번호를 모두 입력해주세요.');
+                return;
+            }
+            
+            // Show loading state
+            setLoading(true);
+            
+            // Simulate login API call
+            setTimeout(() => {
+                // Simulate different scenarios
+                if (email === 'test@veilofmoon.kr' && password === 'password123') {
+                    // Success
+                    setLoading(false);
+                    showSuccess();
+                    
+                    // Redirect after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = 'claud.html';
+                    }, 2000);
+                } else {
+                    // Error
+                    setLoading(false);
+                    showError('잘못된 이메일 또는 비밀번호입니다.');
+                }
+            }, 2000);
+        });
+
+        // Forgot Password
+        forgotPassword.addEventListener('click', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            
+            if (!email) {
+                alert('비밀번호를 재설정하려면 먼저 이메일을 입력해주세요.');
+                document.getElementById('email').focus();
+                return;
+            }
+            
+            alert(`${email}로 비밀번호 재설정 링크를 발송했습니다.`);
+        });
+
+        // Social Login Handlers
+        document.getElementById('googleLogin').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Google 로그인 기능은 준비 중입니다.');
+        });
+
+        document.getElementById('kakaoLogin').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('카카오 로그인 기능은 준비 중입니다.');
+        });
+
+        // Helper Functions
+        function setLoading(loading) {
+            if (loading) {
+                loginBtn.disabled = true;
+                loginBtn.classList.add('loading');
+                loginBtnText.style.display = 'none';
+                loginBtnSpinner.style.display = 'inline-block';
+            } else {
+                loginBtn.disabled = false;
+                loginBtn.classList.remove('loading');
+                loginBtnText.style.display = 'inline';
+                loginBtnSpinner.style.display = 'none';
+            }
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+            successMessage.classList.remove('show');
+        }
+
+        function showSuccess() {
+            successMessage.classList.add('show');
+            errorMessage.classList.remove('show');
+        }
+
+        // Auto-fill demo credentials on double-click
+        document.addEventListener('dblclick', function() {
+            document.getElementById('email').value = 'test@veilofmoon.kr';
+            document.getElementById('password').value = 'password123';
+        });
+
+        // Enter key handling for better UX
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') {
+                e.preventDefault();
+                loginForm.dispatchEvent(new Event('submit'));
+            }
+        });
+
+        // Focus first input on page load
+        window.addEventListener('load', function() {
+            document.getElementById('email').focus();
+        });
+    </script>
+</body>
+</html>

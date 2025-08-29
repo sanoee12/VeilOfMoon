@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>VEIL OF MOON – Spatial 메타공간</title>
+    <meta content="dark light" name="color-scheme"/>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;500;700&display=swap" rel="stylesheet"/>
+    <style>
+    :root {
+        --bg-0: #121119;
+        --bg-1: #171621;
+        --bg-2: #1c1b27;
+        --surface: #1f1e2b;
+        --line: #2a2836;
+        --text: #e8dcc6;
+        --muted: #bfb6a3;
+        --primary: #b48c56;
+        --accent: #8f3232;
+        --radius-xl: 24px;
+        --radius-lg: 18px;
+        --radius-md: 14px;
+        --shadow-1: 0 8px 20px rgba(0, 0, 0, .28);
+        --shadow-2: 0 16px 40px rgba(0, 0, 0, .35);
+        --gap-1: 1rem;
+        --gap-2: 1.5rem;
+        --gap-3: 2.5rem;
+        --gap-4: 4rem;
+        --container: 1400px;
+        --speed: 220ms;
+    }
+
+    * {
+        box-sizing: border-box
+    }
+
+    html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+    }
+
+    body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif;
+        color: var(--text);
+        background: radial-gradient(1200px 800px at 10% -10%, rgba(180, 140, 86, .08), transparent 60%), radial-gradient(1200px 800px at 110% 10%, rgba(143, 50, 50, .06), transparent 60%), linear-gradient(180deg, var(--bg-0), var(--bg-1) 40%, var(--bg-2));
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+        width: 100%;
+        position: relative;
+    }
+
+    .container {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 16px;
+        width: 100%;
+    }
+
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: saturate(140%) blur(10px);
+        background: linear-gradient(180deg, rgba(25, 24, 35, .7), rgba(25, 24, 35, .35));
+        border-bottom: 1px solid rgba(180, 140, 86, .15);
+        width: 100%;
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+        width: 100%;
+    }
+
+    .logo {
+        font-family: "Noto Serif KR", Georgia, serif;
+        font-weight: 500;
+        letter-spacing: .02em;
+        color: var(--text);
+        font-size: 20px;
+        text-decoration: none;
+    }
+
+    .badge {
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        color: var(--muted);
+        border: 1px solid rgba(180, 140, 86, .25);
+        background: rgba(180, 140, 86, .06);
+        white-space: nowrap;
+    }
+
+    /* Hero Section */
+    .hero {
+        position: relative;
+        width: 100vw;
+        margin-left: 50%;
+        transform: translateX(-50%);
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        text-align: center;
+    }
+
+.hero-media {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(180, 140, 86, 0.15), rgba(143, 50, 50, 0.1));
+    width: 100%;
+    height: 100%;
+}
+
+.hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+    .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, .2), rgba(0, 0, 0, .4));
+    }
+
+    .hero-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        padding: 0 16px;
+    }
+
+    .h-title {
+        font-family: "Noto Serif KR", Georgia, serif;
+        font-weight: 300;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        font-size: clamp(32px, 6vw, 64px);
+        color: #fff;
+        text-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+        margin-bottom: 12px;
+    }
+
+    .h-sub {
+        font-size: clamp(16px, 2.2vw, 22px);
+        color: #f1e9d8;
+        text-shadow: 0 10px 24px rgba(0, 0, 0, .5);
+        margin: 0;
+    }
+
+    /* Main Content */
+    section {
+        padding: var(--gap-4) 0;
+        width: 100%;
+    }
+
+    .s-head {
+        text-align: center;
+        margin-bottom: var(--gap-3);
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .s-eyebrow {
+        display: inline-block;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        font-size: 12px;
+        color: var(--muted);
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, .03);
+    }
+
+    .s-title {
+        margin-top: 12px;
+        font-size: clamp(28px, 4vw, 40px);
+        font-weight: 500;
+        letter-spacing: -.01em;
+        color: var(--text);
+        font-family: "Noto Serif KR", Georgia, serif;
+        text-align: center;
+    }
+
+    .s-desc {
+        max-width: 760px;
+        margin: 10px auto 0;
+        color: var(--muted);
+        text-align: center;
+        line-height: 1.7;
+    }
+
+    /* Card Grid System */
+    .grid {
+        display: grid;
+        gap: var(--gap-2);
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .grid-1 {
+        grid-template-columns: 1fr;
+        max-width: 800px;
+    }
+
+    .grid-2 {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        max-width: 900px;
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        max-width: 1200px;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: var(--radius-lg);
+        padding: var(--gap-2);
+        transition: all var(--speed) ease;
+        width: 100%;
+        position: relative;
+    }
+
+    .card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(180, 140, 86, .35);
+        box-shadow: var(--shadow-1);
+    }
+
+    /* Feature Cards */
+    .feature-card {
+        text-align: center;
+        padding: var(--gap-3);
+    }
+
+    .feature-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto var(--gap-1);
+        background: rgba(180, 140, 86, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        border: 1px solid rgba(180, 140, 86, 0.3);
+    }
+
+    .feature-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 8px;
+    }
+
+    .feature-desc {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* Step Cards */
+    .step-card {
+        display: flex;
+        align-items: center;
+        gap: var(--gap-1);
+        padding: var(--gap-2);
+    }
+
+    .step-number {
+        width: 50px;
+        height: 50px;
+        background: var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        color: #000;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .step-content h4 {
+        margin: 0 0 6px 0;
+        color: var(--text);
+        font-weight: 600;
+    }
+
+    .step-content p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    /* CTA Buttons */
+    .cta-container {
+        display: flex;
+        gap: var(--gap-1);
+        justify-content: center;
+        align-items: center;
+        padding: var(--gap-3) 0;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 16px 32px;
+        border: none;
+        border-radius: var(--radius-md);
+        font-size: 16px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all var(--speed) ease;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        white-space: nowrap;
+    }
+
+    .btn-primary {
+        background: rgba(180, 140, 86, 0.4);
+        border: 1px solid rgba(180, 140, 86, 0.6);
+        color: #fff;
+        box-shadow: var(--shadow-1);
+    }
+
+    .btn-primary:hover {
+        background: rgba(180, 140, 86, 0.6);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-2);
+    }
+
+    .btn-secondary {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--text);
+    }
+
+    .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+    }
+
+    /* Info Box */
+    .info-box {
+    background: rgba(180, 140, 86, 0.1);
+    border: 1px solid rgba(180, 140, 86, 0.3);
+    border-radius: var(--radius-md);
+    padding: var(--gap-1);
+    margin: var(--gap-2) auto;
+    max-width: 800px;
+}
+
+    .info-box h4 {
+        color: var(--primary);
+        margin: 0 0 8px 0;
+        font-size: 16px;
+    }
+
+    .info-box p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* Full-width banner */
+.banner {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: var(--gap-4) auto;
+    padding: 0;
+    background: none;
+    border: none;
+    backdrop-filter: none;
+    display: block;
+}
+
+.qr-container {
+    text-align: center;
+}
+
+.qr-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-1);
+}
+
+.banner::after {
+    display: none;
+}
+
+    /* Footer */
+    footer {
+        padding: 28px 0;
+        text-align: center;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        margin-top: var(--gap-4);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .container {
+            padding: 0 12px;
+        }
+        
+        .nav {
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .badge {
+            font-size: 11px;
+            padding: 4px 8px;
+        }
+        
+        .cta-container {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        
+        .btn {
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        
+        .step-card {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .hero {
+            aspect-ratio: 4 / 3;
+        }
+        
+        .banner {
+            aspect-ratio: 16 / 9;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .grid-2, .grid-3 {
+            grid-template-columns: 1fr;
+        }
+        
+        .feature-card {
+            padding: var(--gap-1);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+        }
+    }
+
+    /* Animation */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-on-scroll {
+        animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    /* Spatial specific styling */
+.spatial-preview {
+    background: linear-gradient(135deg, rgba(180, 140, 86, 0.1), rgba(143, 50, 50, 0.05));
+    border: 2px dashed rgba(180, 140, 86, 0.4);
+    border-radius: var(--radius-lg);
+    padding: var(--gap-1) var(--gap-2);
+    text-align: center;
+    margin: var(--gap-2) auto;
+    max-width: 600px;
+}
+    .spatial-preview h3 {
+        color: var(--primary);
+        margin: 0 0 12px 0;
+        font-size: 20px;
+    }
+
+    .spatial-preview p {
+        color: var(--muted);
+        margin: 0;
+        font-style: italic;
+    }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="claud.html" class="logo">VEIL OF MOON</a>
+            <div class="badge">Spatial 메타공간</div>
+        </nav>
+    </header>
+
+    <main>
+<section class="hero">
+    <div class="hero-media">
+        <img src="meta_landing_page.png" alt="VEIL OF MOON Metaverse">
+    </div>
+    <div class="hero-inner">
+        <h1 class="h-title">Enter the Metaverse</h1>
+        <p class="h-sub">달의 장막이 디지털 세계로 확장됩니다</p>
+    </div>
+</section>
+
+        <!-- Introduction -->
+        <section>
+            <div class="container">
+                <div class="s-head">
+                    <span class="s-eyebrow">New Dimension</span>
+                    <h2 class="s-title">Spatial 메타공간에서 만나는 새로운 차원</h2>
+                    <p class="s-desc">
+                        현실의 한계를 넘어선 무한한 가능성의 공간. VEIL OF MOON의 세계관이 가상현실로 확장되어, 
+                        언제 어디서든 달의 장막 속으로 들어올 수 있습니다.
+                    </p>
+                </div>
+
+                <div class="spatial-preview">
+                    <h3>🌙 지금 바로 입장하기</h3>
+                    <p>아래 링크를 통해 메타공간으로 입장하세요</p>
+                </div>
+
+                <div class="cta-container">
+                    <a href="https://www.spatial.io/s/Veil-of-moon-68afdc92fe2f9c55030c0c29?share=6749598416698921089" target="_blank" class="btn btn-primary">🚀 Spatial 공간 입장</a>
+                    <a href="index.html" class="btn btn-secondary">← 메인 홈페이지</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section>
+            <div class="container">
+                <div class="s-head">
+                    <span class="s-eyebrow">Virtual Experience</span>
+                    <h2 class="s-title">메타공간에서 경험할 수 있는 것들</h2>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card feature-card">
+                        <div class="feature-icon">🎭</div>
+                        <h3 class="feature-title">아바타 페르소나</h3>
+                        <p class="feature-desc">
+                            나만의 환상적인 캐릭터로 변신하여 다른 방문자들과 소통하고 
+                            새로운 정체성을 탐험해보세요.
+                        </p>
+                    </div>
+                    <div class="card feature-card">
+                        <div class="feature-icon">🏰</div>
+                        <h3 class="feature-title">가상 팝업스토어</h3>
+                        <p class="feature-desc">
+                            우리의 공간을 미리 만나보세요
+                        </p>
+                    </div>
+                    <div class="card feature-card">
+                        <div class="feature-icon">🎪</div>
+                        <h3 class="feature-title">실시간 이벤트</h3>
+                        <p class="feature-desc">
+                            정기적인 가상 이벤트와 공연, 워크샵 등이 열려 
+                            전 세계 사람들과 함께 특별한 순간을 만들어갑니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Join -->
+        <section>
+            <div class="container">
+                <div class="s-head">
+                    <span class="s-eyebrow">Getting Started</span>
+                    <h2 class="s-title">메타공간 입장 방법</h2>
+                    <p class="s-desc">간단한 단계만 거치면 누구나 달의 장막 메타공간에 입장할 수 있습니다.</p>
+                </div>
+
+                <div class="grid grid-1">
+                    <div class="card step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Spatial 웹사이트 접속</h4>
+                            <p>PC, 모바일, VR 헤드셋 중 원하는 디바이스에 Spatial에 접속합니다.</p>
+                        </div>
+                    </div>
+                    <div class="card step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>계정 생성 및 아바타 설정</h4>
+                            <p>무료 계정을 만들고 나만의 아바타를 꾸며 가상 페르소나를 완성합니다.</p>
+                        </div>
+                    </div>
+                    <div class="card step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>VEIL OF MOON 공간 접속</h4>
+                            <p>제공된 링크나 코드를 입력하여 달의 장막 전용 메타공간에 입장합니다.</p>
+                        </div>
+                    </div>
+                    <div class="card step-card">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>탐험 시작</h4>
+                            <p>다양한 존을 둘러보고 다른 방문자들과 소통하며 특별한 경험을 즐겨보세요!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h4>💡 추천 디바이스</h4>
+                    <p>
+<p>
+    최적의 경험을 위해 VR 헤드셋(Quest 2/3, PICO 등)을 권장하지만,
+    PC나 스마트폰으로도 충분히 즐길 수 있습니다.<br>
+    인터넷 연결만 있으면 언제든지 접속 가능합니다.
+</p>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Banner -->
+<section class="banner">
+    <div class="qr-container">
+        <img src="meta.png" alt="달의 장막 QR 코드" class="qr-image">
+    </div>
+</section>
+
+        <!-- Connection Info -->
+        <section>
+            <div class="container">
+                <div class="s-head">
+                    <span class="s-eyebrow">Stay Connected</span>
+                    <h2 class="s-title">메타공간 소식 받아보기</h2>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>📢 업데이트 알림</h4>
+                        <p>
+                            새로운 기능과 이벤트 소식을 가장 먼저 받아보세요. 
+                            메타공간의 발전 과정을 함께 지켜봐주시는 분들께 
+                            특별한 혜택도 제공됩니다.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h4>🎯 피드백 참여</h4>
+                        <p>
+                            여러분의 의견이 메타공간을 더 나은 곳으로 만듭니다. 
+                            건의사항이나 아이디어가 있으시면 언제든 공유해주세요. 
+                            커뮤니티와 함께 성장해갑니다.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="cta-container">
+                    <a href="https://www.spatial.io/s/Veil-of-moon-68afdc92fe2f9c55030c0c29?share=6749598416698921089" target="_blank" class="btn btn-primary">🌙 지금 메타공간 입장하기</a>
+                    <a href="reservation.html" class="btn btn-secondary">🎫 오프라인 팝업스토어 예약</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 VEIL OF MOON. All rights reserved. | Powered by Spatial</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-on-scroll');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Add hover effects to feature cards
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const icon = this.querySelector('.feature-icon');
+                icon.style.transform = 'scale(1.1) rotate(5deg)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                const icon = this.querySelector('.feature-icon');
+                icon.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+
+        // Spatial link handler - now links to actual space
+        document.querySelectorAll('a[href*="spatial.io"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Allow normal navigation to Spatial
+                console.log('사용자가 Spatial 메타공간으로 이동합니다.');
+            });
+        });
+
+        // Only handle placeholder links
+        document.querySelectorAll('a[href="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('이 링크는 아직 구현되지 않았습니다.');
+            });
+        });
+
+        // Prevent horizontal scroll
+        document.body.style.overflowX = 'hidden';
+        document.documentElement.style.overflowX = 'hidden';
+    </script>
+</body>
+</html>

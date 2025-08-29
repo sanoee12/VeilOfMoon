@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>VEIL OF MOON — 팝업 스토어</title>
+    <meta content="dark light" name="color-scheme"/>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;500;700&display=swap" rel="stylesheet"/>
+    <style>
+    /* 리퀴드 글래스 및 모달 팝업 스타일 */
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.nav-left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.nav-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-header {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid rgba(180, 140, 86, .25);
+  background: rgba(180, 140, 86, .06);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-header:hover {
+  background: rgba(180, 140, 86, 0.2);
+  border-color: var(--primary);
+}
+
+.btn-auth {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  border: 1px solid;
+}
+
+.btn-login {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-login:hover {
+  color: var(--primary);
+  background: rgba(180, 140, 86, 0.1);
+  border-color: rgba(180, 140, 86, 0.3);
+}
+
+.btn-register {
+  color: #fff;
+  background: rgba(180, 140, 86, 0.6);
+  border-color: rgba(180, 140, 86, 0.8);
+}
+
+.btn-register:hover {
+  background: rgba(180, 140, 86, 0.8);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(180, 140, 86, 0.3);
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0.3s, opacity 0.3s;
+}
+
+.modal-overlay.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: var(--bg-1);
+    border-radius: var(--radius-lg);
+    max-width: 90%;
+    max-height: 90%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    min-width: 400px;
+    width: fit-content;
+}
+
+.modal-close-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 101;
+}
+
+.modal-image {
+    width: 100%;
+    max-width: 80vw;
+    max-height: 70vh;
+    min-height: 300px;
+    object-fit: contain;
+    display: block;
+}
+
+.modal-text {
+    padding: 20px;
+    text-align: center;
+}
+
+.modal-text .name {
+    font-size: 24px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.modal-text .desc {
+    font-size: 16px;
+    color: var(--muted);
+    display: block;
+}
+
+    .banner.fullbleed {
+        position: relative;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: var(--radius-lg);
+    }
+    .banner.fullbleed .s-head {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 1rem;
+        box-sizing: border-box;
+    }
+    .banner.fullbleed .s-head .s-title,
+    .banner.fullbleed .s-head .s-desc {
+        color: #fff;
+        text-shadow: 0 5px 15px rgba(0,0,0,.5);
+    }
+
+    :root {
+        --bg-0: #121119;
+        --bg-1: #171621;
+        --bg-2: #1c1b27;
+        --surface: #1f1e2b;
+        --line: #2a2836;
+        --text: #e8dcc6;
+        --muted: #bfb6a3;
+        --primary: #b48c56;
+        --accent: #8f3232;
+        --radius-xl: 24px;
+        --radius-lg: 18px;
+        --radius-md: 14px;
+        --shadow-1: 0 8px 20px rgba(0, 0, 0, .28);
+        --shadow-2: 0 16px 40px rgba(0, 0, 0, .35);
+        --gap-1: 1rem;
+        --gap-2: 1.5rem;
+        --gap-3: 2.5rem;
+        --gap-4: 4rem;
+        --container: 1400px;
+        --speed: 220ms;
+    }
+
+    * {
+        box-sizing: border-box
+    }
+
+    html {
+        scroll-behavior: smooth
+    }
+
+    body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif;
+        color: var(--text);
+        background: radial-gradient(1200px 800px at 10% -10%, rgba(180, 140, 86, .08), transparent 60%), radial-gradient(1200px 800px at 110% 10%, rgba(143, 50, 50, .06), transparent 60%), linear-gradient(180deg, var(--bg-0), var(--bg-1) 40%, var(--bg-2));
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+    }
+
+    .container {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 16px;
+    }
+
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: saturate(140%) blur(10px);
+        background: linear-gradient(180deg, rgba(25, 24, 35, .7), rgba(25, 24, 35, .35));
+        border-bottom: 1px solid rgba(180, 140, 86, .15);
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0
+    }
+
+.logo {
+    font-family: "Noto Serif KR", Georgia, serif;
+    font-weight: 500;
+    letter-spacing: .02em;
+    color: var(--text);
+    font-size: 20px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+
+.logo:hover {
+    color: var(--primary);
+}
+
+    .badge {
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        color: var(--muted);
+        border: 1px solid rgba(180, 140, 86, .25);
+        background: rgba(180, 140, 86, .06);
+    }
+
+    /* Full-bleed hero (16:9) */
+    .hero {
+        position: relative;
+        width: 100vw;
+        margin-left: 50%;
+        transform: translateX(-50%);
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        text-align: center;
+    }
+
+    .hero-media {
+        position: absolute;
+        inset: 0
+    }
+
+    .hero-media img,
+    .hero-media video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block
+    }
+
+    .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, .35), rgba(0, 0, 0, .45));
+    }
+
+    .hero-inner {
+        position: relative;
+        z-index: 1;
+    }
+
+    .h-title {
+        font-family: "Noto Serif KR", Georgia, serif;
+        font-weight: 300;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        font-size: clamp(38px, 6vw, 72px);
+        color: #fff;
+        text-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+    }
+
+    .h-sub {
+        margin-top: 12px;
+        font-size: clamp(16px, 2.2vw, 22px);
+        color: #f1e9d8;
+        text-shadow: 0 10px 24px rgba(0, 0, 0, .5)
+    }
+
+    section {
+        padding: var(--gap-4) 0
+    }
+
+    .s-head {
+        text-align: center;
+        margin-bottom: var(--gap-3)
+    }
+
+    .s-eyebrow {
+        display: inline-block;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        font-size: 12px;
+        color: var(--muted);
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, .03);
+    }
+
+    .s-title {
+        margin-top: 12px;
+        font-size: clamp(28px, 4vw, 40px);
+        font-weight: 500;
+        letter-spacing: -.01em;
+        color: var(--text);
+        font-family: "Noto Serif KR", Georgia, serif;
+        text-align: center;
+    }
+
+    .s-desc {
+        max-width: 760px;
+        margin: 10px auto 0;
+        color: var(--muted);
+        text-align: center;
+    }
+
+    /* 개선된 그리드 시스템 - 더 큰 카드, 줄바꿈 없음 */
+    .grid {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: var(--gap-2);
+        justify-content: center;
+        align-items: stretch;
+    }
+
+    .grid-fixed-4 {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: var(--gap-2);
+        justify-content: center;
+        align-items: stretch;
+    }
+
+    .grid-2 {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: var(--gap-2);
+        justify-content: center;
+        align-items: stretch;
+    }
+
+    .grid-3 {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: var(--gap-2);
+        justify-content: center;
+        align-items: stretch;
+    }
+
+    /* 리퀴드 글래스 효과 */
+    .card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+        transition: transform var(--speed) ease, border-color var(--speed) ease, box-shadow var(--speed) ease;
+        text-align: center;
+        flex: 0 0 auto;
+        cursor: pointer;
+    }
+
+    .card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(180, 140, 86, .35);
+        box-shadow: var(--shadow-1)
+    }
+
+    /* 그리드별 카드 크기 조정 */
+    .grid-fixed-4 .card {
+        width: clamp(280px, 22vw, 350px);
+        min-width: 280px;
+    }
+
+    .grid-3 .card {
+        width: clamp(320px, 28vw, 420px);
+        min-width: 320px;
+    }
+
+    .grid-2 .card {
+        width: clamp(400px, 40vw, 600px);
+        min-width: 400px;
+    }
+
+    /* About 섹션의 작은 버튼들 */
+    #about .grid-3 .card {
+        width: clamp(240px, 20vw, 320px);
+        min-width: 240px;
+        padding: 16px;
+    }
+
+    /* About 섹션의 네비게이션 링크들 */
+    #about .grid-2 .card {
+        width: auto;
+        min-width: max-content;
+        padding: 12px 24px;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    #about .grid-2 .card .name {
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    /* 미디어 카드 */
+    .media.portrait {
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        border-radius: 10px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .media.landscape {
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        border-radius: 10px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .media {
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        border-radius: 10px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .media img {
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+        object-fit: cover;
+        display: block;
+        filter: saturate(102%)
+    }
+
+    .caption {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        text-align: center;
+    }
+
+    .name {
+        font-weight: 600;
+        font-size: 16px;
+        background: linear-gradient(90deg, var(--primary), #d4c5a9);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .desc {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    /* Full-bleed section banner (16:9 edge-to-edge) */
+    .banner.fullbleed {
+        position: relative;
+        width: 100vw;
+        margin-left: 50%;
+        transform: translateX(-50%);
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border: none;
+        border-radius: 0;
+    }
+
+    .banner.fullbleed img,
+    .banner.fullbleed video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .banner.fullbleed::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, .18), rgba(0, 0, 0, .22));
+        pointer-events: none;
+    }
+
+    .contact-grid {
+        display: grid;
+        gap: var(--gap-2);
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .contact-grid .card {
+        text-align: left;
+    }
+    
+    footer {
+        padding: 28px 0;
+        text-align: center;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        margin-top: var(--gap-4)
+    }
+
+    /* 사전예약 버튼 스타일 - 중앙 정렬 개선 */
+    .pre-order-button-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: var(--gap-3) 0;
+    }
+
+    .pre-order-button {
+        display: inline-block;
+        padding: 16px 40px;
+        font-size: 20px;
+        color: #fff;
+        border-radius: var(--radius-md);
+        text-decoration: none;
+        transition: all var(--speed) ease;
+        background: rgba(180, 140, 86, 0.4);
+        border: 1px solid rgba(180, 140, 86, 0.6);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: var(--shadow-1);
+    }
+
+    .pre-order-button:hover {
+        background: rgba(180, 140, 86, 0.6);
+        transform: translateY(-2px);
+    }
+    
+    /* 연락처 섹션 스타일 */
+    .contact-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--gap-2);
+        align-items: center;
+    }
+    
+    .map-container {
+        width: 100%;
+        height: 300px;
+        background: rgba(255,255,255,.05);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+    }
+
+    /* 반응형 대응 */
+    @media (max-width: 768px) {
+        .container {
+            padding: 0 12px;
+        }
+        
+        .nav-buttons {
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-end;
+        }
+        
+        .nav-left {
+            gap: 8px;
+        }
+        
+        .nav-right {
+            gap: 6px;
+        }
+        
+        .btn-header, .btn-auth {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        
+        .contact-content {
+            grid-template-columns: 1fr;
+        }
+        
+        .contact-grid {
+            margin-top: var(--gap-2);
+        }
+        
+        /* 모바일에서 카드 크기 조정 */
+        .grid-fixed-4 .card {
+            width: clamp(240px, 45vw, 280px);
+            min-width: 240px;
+        }
+        
+        .grid-3 .card {
+            width: clamp(260px, 50vw, 320px);
+            min-width: 260px;
+        }
+        
+        .grid-2 .card {
+            width: clamp(280px, 70vw, 400px);
+            min-width: 280px;
+        }
+        
+        #about .grid-2 .card {
+            width: auto;
+            min-width: max-content;
+            padding: 10px 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        /* 매우 작은 화면에서의 추가 조정 */
+        .grid-fixed-4 .card {
+            width: clamp(200px, 80vw, 240px);
+        }
+        
+        .grid-3 .card {
+            width: clamp(220px, 85vw, 260px);
+        }
+        
+        .grid-2 .card {
+            width: clamp(240px, 90vw, 280px);
+        }
+        
+        .nav-buttons {
+            width: 100%;
+        }
+        
+        .nav-left {
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        
+        .nav-right {
+            margin-top: 8px;
+        }
+    }
+
+</style>
+</head>
+<body>
+<header>
+  <nav class="container">
+    <a href="#home" class="logo">VEIL OF MOON</a>
+    <div class="nav-buttons">
+      <div class="nav-left">
+        <a href="about.html" class="btn-header">About</a>
+        <a href="reservation.html" class="btn-header">사전예약</a>
+        <a href="store.html" class="btn-header">스토어</a>
+        <a href="spatial.html" class="badge badge-secondary">메타버스</a>
+      </div>
+      <div class="nav-right">
+        <a href="login.html" class="btn-auth btn-login">로그인</a>
+        <a href="register.html" class="btn-auth btn-register">회원가입</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<main>
+    <section class="hero" id="home">
+        <div class="hero-media">
+            <img src="landingpage_1.png" alt="달의 장막으로 당신을 초대합니다">
+        </div>
+        <div class="hero-inner container">
+            <h1 class="h-title">VEIL OF MOON</h1>
+            <p class="h-sub">당신의 가면이 당신의 이야기가 되는 곳</p>
+        </div>
+    </section>
+
+    <section id="about">
+        <figure class="banner fullbleed">
+            <video src="landing_video.mp4" autoplay loop muted playsinline></video>
+            <div class="s-head">
+                <span class="s-eyebrow">A new chapter unfolds</span>
+                <h2 class="s-title">다채로운 판타지 세계의 교차점</h2>
+                <p class="s-desc">현실을 벗어난 어느 밤, 당신의 가면이 곧 이야기가 되는 특별한 팝업 스토어에 오신 것을 환영합니다.</p>
+            </div>
+        </figure>
+
+        <div class="container">
+            <div class="grid grid-3" style="margin-top: var(--gap-3);">
+                <article class="card">
+                    <p class="name">운영 기간</p>
+                    <p class="desc">2025. 11. 01 ~ 11. 30 (매주 금, 토, 일)</p>
+                </article>
+                <article class="card">
+                    <p class="name">드레스 코드</p>
+                    <p class="desc">자유로운 코스튬 권장</p>
+                    <p class="desc">페르소나 설정 시 특별 혜택 제공</p>
+                </article>
+                <article class="card">
+                    <p class="name">위치</p>
+                    <p class="desc">서울 성수동 · 2호선 성수역 도보 5분</p>
+                </article>
+            </div>
+
+            <div style="text-align: center;">
+                <div class="grid grid-2" style="margin-top: var(--gap-3);">
+                    <a class="card" href="#bar-zone">
+                        <p class="name">Bar Zone</p>
+                    </a>
+                    <a class="card" href="#play-zone">
+                        <p class="name">Play Zone</p>
+                    </a>
+                    <a class="card" href="#photo-zone">
+                        <p class="name">Photo Zone</p>
+                    </a>
+                    <a class="card" href="#md-zone">
+                        <p class="name">MD Zone</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="bar-zone">
+        <figure class="banner fullbleed">
+            <img src="Bar_zone.png" alt="바 존 섹션 배경 사진">
+        </figure>
+        <div class="container">
+            <div class="s-head">
+                <span class="s-eyebrow">Magic cocktails</span>
+                <h2 class="s-title">Bar Zone</h2>
+                <p class="s-desc">오직 이곳에서만 만날 수 있는 특별한 칵테일과 판타지 안주를 맛보세요.</p>
+            </div>
+            <div class="grid grid-fixed-4">
+                <figure class="card figure" onclick="openModal('custom_example.png', '정령의 색', '페르소나에 맞춰 블렌딩하는 시그니처 칵테일')">
+                    <div class="media portrait">
+                        <img src="custom_example.png" alt="정령의 색">
+                    </div>
+                    <figcaption class="caption">
+                        <span class="name">정령의 색</span>
+                        <span class="desc">페르소나에 맞춰 바텐더가 직접</span>
+                        <span class="desc">블렌딩하는 시그니처 칵테일</span>
+                    </figcaption>
+                </figure>
+                <figure class="card figure" onclick="openModal('Thor.png', '번개의 향기', '진·그레나딘·자몽의 조합이 만들어내는 짜릿한 스파크')">
+                    <div class="media portrait">
+                        <img src="Thor.png" alt="번개의 향기">
+                    </div>
+                    <figcaption class="caption">
+                        <span class="name">번개의 향기</span>
+                        <span class="desc">진·그레나딘·자몽의 조합이 만들어내는</span>
+                        <span class="desc">짜릿한 스파크</span>
+                    </figcaption>
+                </figure>
+                <figure class="card figure" onclick="openModal('water.png', '망각의 물', '바닐라 보드카와 블루 큐라소의 부드러운 유혹')">
+                    <div class="media portrait">
+                        <img src="water.png" alt="망각의 물">
+                    </div>
+                    <figcaption class="caption">
+                        <span class="name">망각의 물</span>
+                        <span class="desc">바닐라 보드카와 블루 큐라소의 부드러운 유혹</span>
+                    </figcaption>
+                </figure>
+                <figure class="card figure" onclick="openModal('kiss.png', '저승사자의 키스', '블랙럼과 라즈베리의 붉고 진한 피니시')">
+                    <div class="media portrait">
+                        <img src="kiss.png" alt="저승사자의 키스">
+                    </div>
+                    <figcaption class="caption">
+                        <span class="name">저승사자의 키스</span>
+                        <span class="desc">블랙럼과 라즈베리의 붉고 진한 피니시</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section id="play-zone">
+        <figure class="banner fullbleed">
+            <img src="VR_zone_1.png" alt="VR존 섹션 배경 사진">
+        </figure>
+        <div class="container">
+            <div class="s-head">
+                <span class="s-eyebrow">Experience the thrill</span>
+                <h2 class="s-title">Play Zone</h2>
+                <p class="s-desc">새로운 차원으로 떠나는 몰입감 넘치는 게임들을 즐겨보세요.</p>
+            </div>
+            <div class="grid grid-3">
+                <figure class="card figure" onclick="openModal('VR.png', 'VR 체험', '판타지 바텐더가 되어 마법의 칵테일을 만들어보는 가상현실 체험')">
+                    <div class="media">
+                        <img src="VR.png" alt="VR 체험">
+                    </div>
+                    <figcaption class="caption">
+                        <span class="name">VR 체험</span>
+                        <span class="desc">판타지 바텐더가 되어</span>
+                        <span class="desc">마법의 칵테일을 만들어보는 가상현실 체험</span>
+                    </figcaption>
+                </figure>
+                <figure class="card figure" onclick="openModal('chess.png', '보드게임', '중세 판타지 세계관의 다양한 테마 보드게임')">
+                    <div class="media">
+                        <img src="Chess.png" alt="보드게임">
+                    </div>
+                    <figcaption class="caption">
+                        <span class="name">보드게임</span>
+                        <span class="desc">중세 판타지 세계관의 다양한 테마 보드게임</span>
+                    </figcaption>
+                </figure>
+                <figure class="card figure" onclick="openModal('Team.png', '미스터리 퍼즐', '팀워크로 풀어가는 방 탈출형 미스터리 퍼즐')">
+                    <div class="media">
+                        <img src="Team.png" alt="미스터리 퍼즐">
+                    </div>
+                    <figcaption class="caption">
+                        <span class="name">미스터리 퍼즐</span>
+                        <span class="desc">팀워크로 풀어가는 방 탈출형 미스터리 퍼즐</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section id="photo-zone">
+        <figure class="banner fullbleed">
+            <img src="Photo_Zone.png" alt="포토존 섹션 배경 사진">
+        </figure>
+        <div class="container">
+            <div class="s-head">
+                <span class="s-eyebrow">Capture the moment</span>
+                <h2 class="s-title">Photo Zone</h2>
+                <p class="s-desc">새로운 당신의 모습을 영원히 기록하세요.</p>
+            </div>
+            <div class="grid grid-2">
+                <figure class="card figure" onclick="openModal('Mirror_zone.png', '마법의 거울 부스', '조명 프리셋으로 다양한 무드 연출')">
+                    <div class="media">
+                        <img src="Mirror_zone.png" alt="마법의 거울 부스">
+                    </div>
+                    <figcaption class="caption">
+                        <span class="name">마법의 거울 부스</span>
+                        <span class="desc">조명 프리셋으로 다양한 무드 연출</span>
+                    </figcaption>
+                </figure>
+                <figure class="card figure" onclick="openModal('Best_Dresser.png', '베스트 코스튬', '참가자 투표를 통해 최고의 드레서 선정')">
+                    <div class="media">
+                        <img src="Best_Dresser.png" alt="베스트 코스튬">
+                    </div>
+                    <figcaption class="caption">
+                        <span class="name">베스트 코스튬</span>
+                        <span class="desc">참가자 투표를 통해 최고의 드레서 선정</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section id="md-zone">
+        <div class="container">
+            <div class="s-head">
+                <span class="s-eyebrow">Collect your memories</span>
+                <h2 class="s-title">MD Zone</h2>
+                <p class="s-desc">밤의 추억을 간직할 특별한 굿즈를 만나보세요.</p>
+            </div>
+            <div class="grid grid-fixed-4">
+                <figure class="card figure" onclick="openModal('MD_1.png', '캐릭터 키링', '달의 장막만의 캐릭터를 소유해보세요')">
+                    <div class="media">
+                        <img src="MD_1.png" alt="캐릭터 키링">
+                    </div>
+                    <figcaption class="caption">
+                        <span class="name">캐릭터 키링</span>
+                        <span class="desc">달의 장막 캐릭터를 당신 손안에</span>
+                    </figcaption>
+                </figure>
+                <figure class="card figure" onclick="openModal('MD_2.png', '달의 주석잔', '꿈에 그리던 주석잔에 당신의 이야기를 담아보세요')">
+                    <div class="media">
+                        <img src="MD_2.png" alt="달의 주석잔">
+                    </div>
+                    <figcaption class="caption">
+                        <span class="name">달의 주석잔</span>
+                        <span class="desc">달의 힘이 담긴 주석잔에 당신의 이야기를</span>
+                    </figcaption>
+                </figure>
+                <figure class="card figure" onclick="openModal('MD_3.png', '달의 코스터', '시즌별 달라지는 코스터를 수집해보세요')">
+                    <div class="media">
+                        <img src="MD_3.png" alt="코스터 세트">
+                    </div>
+                    <figcaption class="caption">
+                        <span class="name">코스터 세트</span>
+                        <span class="desc">캐릭터가 당신의 잔을 떠받칩니다</span>
+                    </figcaption>
+                </figure>
+                <figure class="card figure" onclick="openModal('MD_4.png', '룬 문자 스티커팩', '룬 문자로 당신만의 이야기를 써내려가보세요')">
+                    <div class="media">
+                        <img src="MD_4.png" alt="룬 문자 스티커팩">
+                    </div>
+                    <figcaption class="caption">
+                        <span class="name">룬 문자 스티커팩</span>
+                        <span class="desc">우리의 문자를 당신에게 전수합니다</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section id="contents">
+        <figure class="banner fullbleed">
+            <img src="Contents_Background.png" alt="콘텐츠 섹션 배경 사진">
+        </figure>
+        <div class="container">
+            <div class="s-head">
+                <span class="s-eyebrow">Experience the magic</span>
+                <h2 class="s-title">콘텐츠 구성</h2>
+                <p class="s-desc">당신의 밤을 채워줄 다채로운 즐길 거리가 준비되어 있습니다.</p>
+            </div>
+            <div class="grid grid-fixed-4">
+                <figure class="card figure" onclick="openModal('Talk.png', '낯선 사람과의 대화', '새로운 페르소나로 서로의 이야기를 나누는 시간')">
+                    <div class="media portrait">
+                        <img src="Talk.png" alt="낯선 사람과의 대화">
+                    </div>
+                    <figcaption class="caption">
+                        <span class="name">낯선 사람과의 대화</span>
+                    </figcaption>
+                </figure>
+                <figure class="card figure" onclick="openModal('Persona.png', '페르소나 설정', '코스튬에 어울리는 새로운 캐릭터를 창조해 보세요.')">
+                    <div class="media portrait">
+                        <img src="Persona.png" alt="페르소나 설정">
+                    </div>
+                    <figcaption class="caption">
+                        <span class="name">페르소나 설정</span>
+                    </figcaption>
+                </figure>
+                <figure class="card figure" onclick="openModal('NPC.png', 'NPC 상호작용', '바텐더와 직원들이 세계관 속 캐릭터가 되어 여러분과 소통합니다.')">
+                    <div class="media portrait">
+                        <img src="NPC.png" alt="NPC 상호작용">
+                    </div>
+                    <figcaption class="caption">
+                        <span class="name">NPC 상호작용</span>
+                    </figcaption>
+                </figure>
+                <figure class="card figure" onclick="openModal('Card.png', '질문 카드', '대화의 물꼬를 터줄 흥미로운 질문 카드를 제공합니다.')">
+                    <div class="media portrait">
+                        <img src="Card.png" alt="질문 카드">
+                    </div>
+                    <figcaption class="caption">
+                        <span class="name">질문 카드</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <div class="pre-order-button-container">
+        <a href="reservation.html" class="pre-order-button">🌙 사전예약 하러 가기</a>
+    </div>
+
+    <section id="contact">
+        <div class="container">
+            <div class="s-head">
+                <span class="s-eyebrow">Contact</span>
+                <h2 class="s-title">Contact & Location</h2>
+            </div>
+            <div class="contact-grid">
+                <article class="card">
+                    <p class="name">🗺️ 오시는 길</p>
+                    <p class="desc">서울시 성동구 성수동 · 2호선 성수역 도보 5분 · 주차 불가</p>
+                </article>
+                <article class="card">
+                    <p class="name">📞 About</p>
+                    <p class="desc">전화 02-XXXX-XXXX · info@veilofmoon.kr · Instagram @veil.of.moon</p>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="imageModal" class="modal-overlay">
+    <div class="modal-content">
+        <button class="modal-close-button">&times;</button>
+        <img src="" alt="" class="modal-image">
+        <div class="modal-text">
+            <span class="name"></span>
+            <span class="desc"></span>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2025 VEIL OF MOON. All rights reserved.</p>
+    </div>
+</footer>
+<script>
+    const modal = document.getElementById('imageModal');
+    const modalImage = modal.querySelector('.modal-image');
+    const modalName = modal.querySelector('.modal-text .name');
+    const modalDesc = modal.querySelector('.modal-text .desc');
+    const closeButton = modal.querySelector('.modal-close-button');
+
+    function openModal(imageSrc, name, description) {
+        modalImage.src = imageSrc;
+        modalImage.alt = name;
+        modalName.textContent = name;
+        modalDesc.textContent = description;
+        modal.classList.add('active');
+    }
+
+    function closeModal() {
+        modal.classList.remove('active');
+    }
+
+    closeButton.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal-overlay')) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    // 스크롤 위치 저장 및 복원
+    window.addEventListener('beforeunload', function() {
+        sessionStorage.setItem('scrollPosition', window.pageYOffset);
+    });
+
+    window.addEventListener('load', function() {
+        const scrollPosition = sessionStorage.getItem('scrollPosition');
+        if (scrollPosition) {
+            window.scrollTo(0, parseInt(scrollPosition));
+            sessionStorage.removeItem('scrollPosition');
+        }
+    });
+
+    // 페이지 이탈 시에도 스크롤 위치 저장
+    document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'hidden') {
+            sessionStorage.setItem('scrollPosition', window.pageYOffset);
+        }
+    });
+
+    // 뒤로가기/앞으로가기 버튼 대응
+    window.addEventListener('pageshow', function(event) {
+        if (event.persisted) {
+            const scrollPosition = sessionStorage.getItem('scrollPosition');
+            if (scrollPosition) {
+                window.scrollTo(0, parseInt(scrollPosition));
+            }
+        }
+    });
+</script>
+</body>
+</html>

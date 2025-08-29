@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>VEIL OF MOON — About</title>
+    <meta content="dark light" name="color-scheme"/>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;500;700&display=swap" rel="stylesheet"/>
+    <style>
+    /* reservation.html과 동일한 CSS 변수 및 기본 스타일 사용 */
+    :root {
+        --bg-0: #121119;
+        --bg-1: #171621;
+        --bg-2: #1c1b27;
+        --surface: #1f1e2b;
+        --line: #2a2836;
+        --text: #e8dcc6;
+        --muted: #bfb6a3;
+        --primary: #b48c56;
+        --accent: #9b7ba3;
+        --radius-xl: 24px;
+        --radius-lg: 18px;
+        --radius-md: 14px;
+        --shadow-1: 0 8px 20px rgba(0, 0, 0, .28);
+        --shadow-2: 0 16px 40px rgba(0, 0, 0, .35);
+        --gap-1: 1rem;
+        --gap-2: 1.5rem;
+        --gap-3: 2.5rem;
+        --gap-4: 4rem;
+        --container: 1000px;
+        --speed: 220ms;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+    }
+
+    body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif;
+        color: var(--text);
+        background: radial-gradient(1200px 800px at 10% -10%, rgba(180, 140, 86, .08), transparent 60%), 
+                    radial-gradient(1200px 800px at 110% 10%, rgba(143, 50, 50, .06), transparent 60%), 
+                    linear-gradient(180deg, var(--bg-0), var(--bg-1) 40%, var(--bg-2));
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+        width: 100%;
+        max-width: 100vw;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 clamp(16px, 4vw, 32px);
+        width: 100%;
+    }
+
+    /* Header - reservation.html과 동일 */
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: saturate(140%) blur(10px);
+        background: linear-gradient(180deg, rgba(25, 24, 35, .7), rgba(25, 24, 35, .35));
+        border-bottom: 1px solid rgba(180, 140, 86, .15);
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+    }
+
+    .logo {
+        font-family: "Noto Serif KR", Georgia, serif;
+        font-weight: 500;
+        letter-spacing: .02em;
+        color: var(--text);
+        font-size: 20px;
+        text-decoration: none;
+        transition: color var(--speed) ease;
+    }
+
+    .logo:hover {
+        color: var(--primary);
+    }
+
+    .nav-buttons {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .badge {
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: all var(--speed) ease;
+        border: 1px solid;
+    }
+
+    .badge-primary {
+        color: #fff;
+        background: rgba(180, 140, 86, .6);
+        border-color: rgba(180, 140, 86, .8);
+    }
+
+    .badge-primary:hover {
+        background: rgba(180, 140, 86, .8);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(180, 140, 86, .3);
+    }
+
+    .badge-secondary {
+        color: var(--muted);
+        background: rgba(255, 255, 255, .05);
+        border-color: rgba(255, 255, 255, .15);
+    }
+
+    .badge-secondary:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, .1);
+        border-color: rgba(255, 255, 255, .25);
+        transform: translateY(-1px);
+    }
+
+    .badge.active {
+        color: #fff;
+        background: rgba(180, 140, 86, .8);
+        border-color: rgba(180, 140, 86, 1);
+    }
+
+    /* Main Content */
+    main {
+        padding: var(--gap-4) 0;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-bottom: var(--gap-2);
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        transition: color var(--speed) ease;
+    }
+
+    .back-btn:hover {
+        color: var(--primary);
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: var(--gap-4);
+    }
+
+    .page-title {
+        font-family: "Noto Serif KR", Georgia, serif;
+        font-weight: 300;
+        letter-spacing: .08em;
+        font-size: clamp(32px, 5vw, 48px);
+        color: var(--text);
+        margin-bottom: 12px;
+    }
+
+    .page-subtitle {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* Content Card */
+    .content-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border-radius: var(--radius-lg);
+        padding: var(--gap-3);
+        box-shadow: var(--shadow-2);
+        margin-bottom: var(--gap-3);
+    }
+
+    .content-section {
+        margin-bottom: var(--gap-3);
+    }
+
+    .section-title {
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: var(--gap-2);
+        font-family: "Noto Serif KR", Georgia, serif;
+    }
+
+    .content-text {
+        font-size: 16px;
+        line-height: 1.7;
+        color: var(--text);
+        margin-bottom: var(--gap-2);
+    }
+
+    .highlight {
+        color: var(--primary);
+        font-weight: 500;
+    }
+
+    /* Info Grid */
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: var(--gap-2);
+        margin: var(--gap-3) 0;
+    }
+
+    .info-item {
+        background: rgba(180, 140, 86, 0.1);
+        border: 1px solid rgba(180, 140, 86, 0.3);
+        border-radius: var(--radius-md);
+        padding: var(--gap-2);
+        text-align: center;
+    }
+
+    .info-item h4 {
+        color: var(--primary);
+        margin: 0 0 8px 0;
+        font-size: 18px;
+    }
+
+    .info-item p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .nav-buttons {
+            gap: 8px;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            font-size: 11px;
+        }
+
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .nav-buttons {
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .badge {
+            padding: 6px 10px;
+            font-size: 10px;
+        }
+    }
+/* Team Section */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--gap-3);
+    margin: var(--gap-3) 0;
+}
+
+.team-member {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--speed) ease;
+}
+
+.team-member:hover {
+    transform: translateY(-6px);
+    border-color: rgba(180, 140, 86, .4);
+    box-shadow: var(--shadow-2);
+}
+
+.member-photo {
+    width: 80%;              /* 카드 너비의 80% */
+    aspect-ratio: 2 / 3;     /* 2:3 비율 유지 */
+    margin: var(--gap-2) auto 0;  /* 중앙 정렬 + 상단 여백 */
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    position: relative;
+}
+
+.member-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform var(--speed) ease;
+}
+
+.team-member:hover .member-photo img {
+    transform: scale(1.05);
+}
+
+.member-info {
+    padding: var(--gap-2);
+    text-align: center;
+}
+
+.member-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary);
+    margin: 0 0 6px 0;
+    font-family: "Noto Serif KR", Georgia, serif;
+}
+
+.member-role {
+    font-size: 14px;
+    color: var(--accent);
+    margin: 0 0 12px 0;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.member-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+    margin: 0;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .team-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: var(--gap-2);
+    }
+    
+    .member-photo {
+        width: 75%;  /* 모바일에서는 살짝 더 작게 */
+    }
+}
+
+@media (max-width: 480px) {
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .member-photo {
+        width: 70%;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="claud.html" class="logo">VEIL OF MOON</a>
+            <div class="nav-buttons">
+                <a href="about.html" class="badge badge-primary active">About</a>
+                <a href="reservation.html" class="badge badge-secondary">사전예약</a>
+                <a href="store.html" class="badge badge-secondary">스토어</a>
+                <a href="spatial.html" class="badge badge-secondary">메타버스</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <a href="claud.html" class="back-btn">← 메인으로 돌아가기</a>
+            
+            <div class="page-header">
+                <h1 class="page-title">About VEIL OF MOON</h1>
+                <p class="page-subtitle">현실을 벗어난 특별한 경험, 당신만의 이야기가 시작되는 곳</p>
+            </div>
+
+            <div class="content-card">
+                <div class="content-section">
+                    <div class="content-card">
+                <div class="content-section">
+                    <h2 class="section-title">팀원 소개</h2>
+                    <p class="content-text">
+                        VEIL OF MOON을 만들어가는 6명의 크리에이터들을 소개합니다.
+                    </p>
+                    <p class="content-text">
+                        각자의 전문 분야에서 판타지 세계를 현실로 구현하기 위해 노력하고 있습니다.
+                    </p>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="member-photo">
+                                <img src="Hayul.png" alt="하율">
+                            </div>
+                            <div class="member-info">
+                                <h4 class="member-name">하율</h4>
+                                <p class="member-role">Team leader</p>
+                                <p class="member-desc">바텐더 및 기획 경력을 바탕으로 몰입감 넘치는 판타지 세계를 총괄합니다.</p>
+                            </div>
+                        </div>
+
+                        <div class="team-member">
+                            <div class="member-photo">
+                                <img src="Seunghee.png" alt="유승희">
+                            </div>
+                            <div class="member-info">
+                                <h4 class="member-name">유승희</h4>
+                                <p class="member-role">Deputy team leader</p>
+                                <p class="member-desc">디자인 및 색채 전공 경험으로 Team leadr와 함께 팀을 총괄합니다.</p>
+                            </div>
+                        </div>
+
+                        <div class="team-member">
+                            <div class="member-photo">
+                                <img src="KimjinA.png" alt="김진아">
+                            </div>
+                            <div class="member-info">
+                                <h4 class="member-name">김진아</h4>
+                                <p class="member-role">Art director</p>
+                                <p class="member-desc">언리얼 엔진과 게임 기획을 경험으로, 풍부한 VR 및 컨텐츠를 맡았습니다.</p>
+                            </div>
+                        </div>
+
+                        <div class="team-member">
+                            <div class="member-photo">
+                                <img src="Kwonminjeung.png" alt="권민정">
+                            </div>
+                            <div class="member-info">
+                                <h4 class="member-name">권민정</h4>
+                                <p class="member-role">Brand Director</p>
+                                <p class="member-desc">전략과 브랜드의 방향성을 제시합니다. 상권 개발 및 취약점 강점을 분석합니다.</p>
+                            </div>
+                        </div>
+
+                        <div class="team-member">
+                            <div class="member-photo">
+                                <img src="Leegitae.png" alt="이지태">
+                            </div>
+                            <div class="member-info">
+                                <h4 class="member-name">이지태</h4>
+                                <p class="member-role">Design Director</p>
+                                <p class="member-desc">게임 기획을 경험으로 컨텐츠 구성을 총괄합니다.</p>
+                            </div>
+                        </div>
+
+                        <div class="team-member">
+                            <div class="member-photo">
+                                <img src="Parkgoeun.png" alt="박고은">
+                            </div>
+                            <div class="member-info">
+                                <h4 class="member-name">박고은</h4>
+                                <p class="member-role">Creative Director</p>
+                                <p class="member-desc">Art 및 Design Director와 함께 시각적 요소를 총괄합니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 기존 "우리의 이야기" 섹션이 여기에 이어집니다 -->
+                <div class="content-section">
+                    <!-- 기존 내용... -->
+                    <h2 class="section-title">우리의 이야기</h2>
+                    <p class="content-text">
+                        <span class="highlight">VEIL OF MOON</span>은 단순한 팝업 스토어를 넘어선, 
+                        판타지와 현실이 만나는 특별한 공간입니다. 
+                        매 순간이 새로운 모험이 되고, 당신의 가면 뒤에 숨겨진 진정한 자아를 발견할 수 있는 곳입니다.
+                    </p>
+                    <p class="content-text">
+                        2025년 11월, 서울 성수동에서 시작되는 이 특별한 여정에 당신을 초대합니다. 
+                        다채로운 판타지 세계 속에서 새로운 페르소나를 만들어보고, 
+                        마법 같은 칵테일을 맛보며, 잊을 수 없는 추억을 만들어가세요.
+                    </p>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">컨셉 & 철학</h2>
+                    <p class="content-text">
+                        "캐릭터", '페르소나'는 단순히 '나'를 가리는 도구가 아닙니다.
+                        그것은 우리 내면의 다양한 모습을 표현하는 창구이며, 
+                        일상에서 벗어나 새로운 자신을 탐험할 수 있는 열쇠입니다.
+                    </p>
+                    <p class="content-text">
+                        VEIL OF MOON에서는 모든 방문객이 자신만의 <span class="highlight">페르소나</span>를 창조하고, 
+                        그 캐릭터가 되어 완전히 새로운 경험을 즐길 수 있습니다.
+                    </p>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4>🎭 페르소나 시스템</h4>
+                        <p>당신만의 캐릭터를 설정하고<br>새로운 정체성으로 즐기세요</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>🍸 마법의 칵테일</h4>
+                        <p>페르소나에 맞춘 시그니처<br>칵테일을 제작해드립니다</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>🎮 몰입형 체험</h4>
+                        <p>VR, 게임, 포토존까지<br>다양한 즐길 거리</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>🛍️ 특별한 굿즈</h4>
+                        <p>오직 이곳에서만 만날 수<br>있는 한정판 아이템들</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">운영 정보</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <h4>📅 운영 기간</h4>
+                            <p>2025년 11월 1일 ~ 11월 30일<br>(매주 금, 토, 일요일)</p>
+                        </div>
+                        <div class="info-item">
+                            <h4>🕰️ 운영 시간</h4>
+                            <p>오후 6시 ~ 오후 11시<br>(마지막 입장 오후 10시)</p>
+                        </div>
+                        <div class="info-item">
+                            <h4>📍 위치</h4>
+                            <p>서울 성수동<br>2호선 성수역 도보 5분</p>
+                        </div>
+                        <div class="info-item">
+                            <h4>🎟️ 예약</h4>
+                            <p>사전예약 필수<br>코스튬 착용하신 분만 입장가능합니다!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">연락처</h2>
+                    <p class="content-text">
+                        <strong>이메일:</strong> info@veilofmoon.kr<br>
+                        <strong>전화:</strong> 02-XXXX-XXXX<br>
+                        <strong>인스타그램:</strong> @veil.of.moon
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

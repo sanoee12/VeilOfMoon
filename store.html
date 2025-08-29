@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>VEIL OF MOON — 스토어</title>
+    <meta content="dark light" name="color-scheme"/>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;500;700&display=swap" rel="stylesheet"/>
+    <style>
+    :root {
+        --bg-0: #121119;
+        --bg-1: #171621;
+        --bg-2: #1c1b27;
+        --surface: #1f1e2b;
+        --line: #2a2836;
+        --text: #e8dcc6;
+        --muted: #bfb6a3;
+        --primary: #b48c56;
+        --accent: #8f3232;
+        --success: #4a9b4a;
+        --warning: #d4a574;
+        --radius-xl: 24px;
+        --radius-lg: 18px;
+        --radius-md: 14px;
+        --shadow-1: 0 8px 20px rgba(0, 0, 0, .28);
+        --shadow-2: 0 16px 40px rgba(0, 0, 0, .35);
+        --gap-1: 1rem;
+        --gap-2: 1.5rem;
+        --gap-3: 2.5rem;
+        --gap-4: 4rem;
+        --container: 1200px;
+        --speed: 220ms;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+    }
+
+    body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif;
+        color: var(--text);
+        background: radial-gradient(1200px 800px at 10% -10%, rgba(180, 140, 86, .08), transparent 60%), 
+                    radial-gradient(1200px 800px at 110% 10%, rgba(143, 50, 50, .06), transparent 60%), 
+                    linear-gradient(180deg, var(--bg-0), var(--bg-1) 40%, var(--bg-2));
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+        width: 100%;
+        max-width: 100vw;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 clamp(16px, 4vw, 32px);
+        width: 100%;
+    }
+
+    /* Header */
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: saturate(140%) blur(10px);
+        background: linear-gradient(180deg, rgba(25, 24, 35, .7), rgba(25, 24, 35, .35));
+        border-bottom: 1px solid rgba(180, 140, 86, .15);
+        width: 100%;
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+        width: 100%;
+    }
+
+    .logo {
+        font-family: "Noto Serif KR", Georgia, serif;
+        font-weight: 500;
+        letter-spacing: .02em;
+        color: var(--text);
+        font-size: clamp(18px, 3vw, 22px);
+        text-decoration: none;
+    }
+
+    .nav-buttons {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .nav-left {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .nav-right {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .badge {
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: all var(--speed) ease;
+        border: 1px solid;
+    }
+
+    .badge-primary {
+        color: #fff;
+        background: rgba(180, 140, 86, .6);
+        border-color: rgba(180, 140, 86, .8);
+    }
+
+    .badge-primary:hover {
+        background: rgba(180, 140, 86, .8);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(180, 140, 86, .3);
+    }
+
+    .badge-secondary {
+        color: var(--muted);
+        background: rgba(255, 255, 255, .05);
+        border-color: rgba(255, 255, 255, .15);
+    }
+
+    .badge-secondary:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, .1);
+        border-color: rgba(255, 255, 255, .25);
+        transform: translateY(-1px);
+    }
+
+    .badge.active {
+        color: #fff;
+        background: rgba(180, 140, 86, .8);
+        border-color: rgba(180, 140, 86, 1);
+    }
+
+    .btn-auth {
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        border: 1px solid;
+    }
+
+    .btn-login {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-login:hover {
+        color: var(--primary);
+        background: rgba(180, 140, 86, 0.1);
+        border-color: rgba(180, 140, 86, 0.3);
+    }
+
+    .btn-register {
+        color: #fff;
+        background: rgba(180, 140, 86, 0.6);
+        border-color: rgba(180, 140, 86, 0.8);
+    }
+
+    .btn-register:hover {
+        background: rgba(180, 140, 86, 0.8);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(180, 140, 86, 0.3);
+    }
+
+    /* Main Content */
+    main {
+        padding: var(--gap-4) 0;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: var(--gap-4);
+    }
+
+    .page-title {
+        font-family: "Noto Serif KR", Georgia, serif;
+        font-weight: 300;
+        letter-spacing: .08em;
+        font-size: clamp(32px, 5vw, 48px);
+        color: var(--text);
+        margin-bottom: 12px;
+    }
+
+    .page-subtitle {
+        font-size: clamp(14px, 2vw, 18px);
+        color: var(--muted);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* Filter Tabs */
+    .filter-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: var(--gap-3);
+        flex-wrap: wrap;
+    }
+
+    .filter-tab {
+        padding: 10px 20px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all var(--speed) ease;
+        cursor: pointer;
+    }
+
+    .filter-tab:hover,
+    .filter-tab.active {
+        background: rgba(180, 140, 86, 0.2);
+        border-color: rgba(180, 140, 86, 0.4);
+        color: var(--primary);
+    }
+
+    /* Product Grid */
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: var(--gap-2);
+        margin-bottom: var(--gap-4);
+    }
+
+    .product-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        transition: all var(--speed) ease;
+        cursor: pointer;
+    }
+
+    .product-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(180, 140, 86, .35);
+        box-shadow: var(--shadow-1);
+    }
+
+    .product-image {
+        width: 100%;
+        aspect-ratio: 1;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform var(--speed) ease;
+    }
+
+    .product-card:hover .product-image img {
+        transform: scale(1.05);
+    }
+
+    .product-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .badge-new {
+        background: rgba(180, 140, 86, 0.9);
+        color: #fff;
+    }
+
+    .badge-limited {
+        background: rgba(143, 50, 50, 0.9);
+        color: #fff;
+    }
+
+    .badge-popular {
+        background: rgba(74, 155, 74, 0.9);
+        color: #fff;
+    }
+
+    .product-info {
+        padding: 20px;
+    }
+
+    .product-category {
+        font-size: 12px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+    }
+
+    .product-name {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 8px;
+        background: linear-gradient(90deg, var(--primary), #d4c5a9);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .product-description {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.4;
+        margin-bottom: 16px;
+    }
+
+    .product-price {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+    }
+
+    .price {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--primary);
+    }
+
+    .original-price {
+        font-size: 14px;
+        color: var(--muted);
+        text-decoration: line-through;
+        margin-left: 8px;
+    }
+
+    .product-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 16px;
+        border: none;
+        border-radius: var(--radius-md);
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all var(--speed) ease;
+        text-decoration: none;
+        flex: 1;
+        text-align: center;
+    }
+
+    .btn-primary {
+        background: rgba(180, 140, 86, 0.4);
+        border: 1px solid rgba(180, 140, 86, 0.6);
+        color: #fff;
+    }
+
+    .btn-primary:hover {
+        background: rgba(180, 140, 86, 0.6);
+        transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--text);
+    }
+
+    .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Cart */
+    .cart-button {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: 56px;
+        height: 56px;
+        background: rgba(180, 140, 86, 0.9);
+        border: none;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: var(--shadow-2);
+        transition: all var(--speed) ease;
+        z-index: 40;
+    }
+
+    .cart-button:hover {
+        background: rgba(180, 140, 86, 1);
+        transform: scale(1.1);
+    }
+
+    .cart-count {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        background: var(--accent);
+        color: #fff;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        font-size: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+    }
+
+    /* Modal */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 100;
+        visibility: hidden;
+        opacity: 0;
+        transition: visibility 0.3s, opacity 0.3s;
+        overflow-y: auto;
+        padding: 20px;
+    }
+
+    .modal-overlay.active {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .modal-content {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border-radius: var(--radius-lg);
+        max-width: 500px;
+        width: 100%;
+        max-height: 85vh;
+        overflow-y: auto;
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-close-button {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(0, 0, 0, 0.5);
+        border: none;
+        color: #fff;
+        font-size: 20px;
+        cursor: pointer;
+        z-index: 101;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+    .modal-product-image {
+        width: 100%;
+        max-height: 40vh;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .modal-product-info {
+        padding: 24px;
+    }
+
+    .modal-product-name {
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 12px;
+    }
+
+    .modal-product-description {
+        color: var(--muted);
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .modal-product-price {
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 20px;
+    }
+
+    .quantity-selector {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .quantity-btn {
+        width: 32px;
+        height: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        border-radius: 4px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .quantity-input {
+        width: 60px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--text);
+        padding: 8px;
+        border-radius: 4px;
+    }
+
+    /* Footer */
+    footer {
+        padding: 32px 0;
+        text-align: center;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        margin-top: var(--gap-4);
+        font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .container {
+            padding: 0 16px;
+        }
+
+        .nav-buttons {
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        .nav-left {
+            gap: 8px;
+        }
+
+        .nav-right {
+            gap: 6px;
+        }
+
+        .badge, .btn-auth {
+            padding: 6px 12px;
+            font-size: 11px;
+        }
+
+        .product-grid {
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: var(--gap-1);
+        }
+
+        .filter-tabs {
+            gap: 8px;
+        }
+
+        .filter-tab {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+
+        .cart-button {
+            bottom: 16px;
+            right: 16px;
+            width: 48px;
+            height: 48px;
+            font-size: 18px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .nav-buttons {
+            width: 100%;
+        }
+
+        .nav-left {
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .nav-right {
+            margin-top: 8px;
+        }
+
+        .badge, .btn-auth {
+            padding: 6px 10px;
+            font-size: 10px;
+        }
+
+        .product-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .filter-tabs {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .modal-content {
+            margin: 10px;
+            max-width: calc(100vw - 20px);
+        }
+    }
+    </style>
+</head>
+<body>
+<header>
+    <nav class="container">
+        <a href="claud.html" class="logo">VEIL OF MOON</a>
+        <div class="nav-buttons">
+            <div class="nav-left">
+                <a href="about.html" class="badge badge-secondary">About</a>
+                <a href="reservation.html" class="badge badge-secondary">사전예약</a>
+                <a href="store.html" class="badge badge-primary active">스토어</a>
+            </div>
+            <div class="nav-right">
+                <a href="login.html" class="btn-auth btn-login">로그인</a>
+                <a href="register.html" class="btn-auth btn-register">회원가입</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">달의 장막 스토어</h1>
+                <p class="page-subtitle">판타지 세계의 특별한 아이템들을 만나보세요</p>
+            </div>
+
+            <div class="filter-tabs">
+                <a href="#" class="filter-tab active" data-category="all">전체</a>
+                <a href="#" class="filter-tab" data-category="accessories">액세서리</a>
+                <a href="#" class="filter-tab" data-category="drinkware">드링크웨어</a>
+                <a href="#" class="filter-tab" data-category="stationery">문구용품</a>
+                <a href="#" class="filter-tab" data-category="apparel">의류</a>
+                <a href="#" class="filter-tab" data-category="limited">한정판</a>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- 액세서리 -->
+                <div class="product-card" data-category="accessories" onclick="openProductModal('MD_1.png', '캐릭터 키링', '달의 장막 캐릭터를 당신 손안에', '12,000', '15,000', 'new')">
+                    <div class="product-image">
+                        <img src="MD_1.png" alt="캐릭터 키링">
+                        <div class="product-badge badge-new">New</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">액세서리</div>
+                        <div class="product-name">캐릭터 키링</div>
+                        <div class="product-description">달의 장막만의 독특한 캐릭터를 키링으로 만나보세요</div>
+                        <div class="product-price">
+                            <span class="price">12,000원</span>
+                            <span class="original-price">15,000원</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-secondary">♡</button>
+                            <button class="btn btn-primary">장바구니</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="stationery" onclick="openProductModal('MD_4.png', '룬 문자 스티커팩', '우리의 문자를 당신에게 전수합니다', '8,000', '', 'limited')">
+                    <div class="product-image">
+                        <img src="MD_4.png" alt="룬 문자 스티커팩">
+                        <div class="product-badge badge-limited">한정</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">문구용품</div>
+                        <div class="product-name">룬 문자 스티커팩</div>
+                        <div class="product-description">신비로운 룬 문자로 나만의 이야기를 써보세요</div>
+                        <div class="product-price">
+                            <span class="price">8,000원</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-secondary">♡</button>
+                            <button class="btn btn-primary">장바구니</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 칵테일 관련 상품 -->
+                <div class="product-card" data-category="drinkware" onclick="openProductModal('MD_3.png', '정령의 코스터', '당신의 음료를 받들니다.', '25,000', '', 'new')">
+                    <div class="product-image">
+                        <img src="MD_3.png" alt="당신의 칵테일 잔을 특별하게 만들 도자기 코스터">
+                        <div class="product-badge badge-new">New</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">드링크웨어</div>
+                        <div class="product-name">정령의 코스터</div>
+                        <div class="product-description">어디에서나 당신의 음료를 받들니다</div>
+                        <div class="product-price">
+                            <span class="price">10,000원</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-secondary">♡</button>
+                            <button class="btn btn-primary">장바구니</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="drinkware" onclick="openProductModal('MD_2.png', '달의 주석잔', '당신이 꿈꿔왔던 그 잔', '55,000', '', '')">
+                    <div class="product-image">
+                        <img src="MD_2.png" alt="달의 주석잔">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">생활용품</div>
+                        <div class="product-name">달의 주석잔</div>
+                        <div class="product-description">당신이 꿈꿔왔던 주석잔</div>
+                        <div class="product-actions">
+                            <button class="btn btn-secondary">♡</button>
+                            <button class="btn btn-primary">장바구니</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 의류 -->
+                <div class="product-card" data-category="apparel" onclick="openProductModal('MD_5.png', '달의 장막 후드티', '브랜드 로고가 새겨진 프리미엄 후드티, Free Size', '65,000', '75,000', 'popular')">
+                    <div class="product-image">
+                        <img src="MD_5.png" alt="달의 장막 후드티">
+                        <div class="product-badge badge-popular">인기</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">의류</div>
+                        <div class="product-name">달의 장막 후드티</div>
+                        <div class="product-description">부드러운 면 소재의 고급 후드티</div>
+                        <div class="product-price">
+                            <span class="price">65,000원</span>
+                            <span class="original-price">75,000원</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-secondary">♡</button>
+                            <button class="btn btn-primary">장바구니</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="apparel" onclick="openProductModal('MD_6.png', '판타지 마스크', '신비로운 분위기의 베네치아 스타일 하프 소가죽 마스크', '35,000', '', 'limited')">
+                    <div class="product-image">
+                        <img src="MD_6.png" alt="판타지 마스크">
+                        <div class="product-badge badge-limited">한정</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">의류</div>
+                        <div class="product-name">판타지 마스크</div>
+                        <div class="product-description">당신의 정체를 숨겨보세요</div>
+                        <div class="product-price">
+                            <span class="price">35,000원</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-secondary">♡</button>
+                            <button class="btn btn-primary">장바구니</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 장바구니 버튼 -->
+    <button class="cart-button" onclick="toggleCart()">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <!-- 상품 상세 모달 -->
+    <div id="productModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close-button" onclick="closeProductModal()">&times;</button>
+            <img src="" alt="" class="modal-product-image" id="modalImage">
+            <div class="modal-product-info">
+                <h3 class="modal-product-name" id="modalName"></h3>
+                <p class="modal-product-description" id="modalDescription"></p>
+                <div class="modal-product-price" id="modalPrice"></div>
+                <div class="quantity-selector">
+                    <span>수량:</span>
+                    <button class="quantity-btn" onclick="changeQuantity(-1)">-</button>
+                    <input type="number" class="quantity-input" id="quantityInput" value="1" min="1" max="10">
+                    <button class="quantity-btn" onclick="changeQuantity(1)">+</button>
+                </div>
+                <div class="product-actions">
+                    <button class="btn btn-secondary">♡ 찜하기</button>
+                    <button class="btn btn-primary" onclick="addToCart()">장바구니에 담기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 VEIL OF MOON. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        let cartItems = [];
+        let currentProduct = null;
+
+        // 필터 기능
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // 활성 탭 변경
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.dataset.category;
+                filterProducts(category);
+            });
+        });
+
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product-card');
+            
+            products.forEach(product => {
+                if (category === 'all' || product.dataset.category === category) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+
+        // 상품 모달
+        function openProductModal(image, name, description, price, originalPrice, badge) {
+            currentProduct = { image, name, description, price, originalPrice, badge };
+            
+            document.getElementById('modalImage').src = image;
+            document.getElementById('modalName').textContent = name;
+            document.getElementById('modalDescription').textContent = description;
+            
+            let priceHTML = `${price}원`;
+            if (originalPrice) {
+                priceHTML += ` <span style="text-decoration: line-through; color: var(--muted); font-size: 16px; margin-left: 8px;">${originalPrice}원</span>`;
+            }
+            document.getElementById('modalPrice').innerHTML = priceHTML;
+            
+            document.getElementById('quantityInput').value = 1;
+            document.getElementById('productModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            currentProduct = null;
+        }
+
+        // 수량 변경
+        function changeQuantity(delta) {
+            const input = document.getElementById('quantityInput');
+            const newValue = parseInt(input.value) + delta;
+            
+            if (newValue >= 1 && newValue <= 10) {
+                input.value = newValue;
+            }
+        }
+
+        // 장바구니 기능
+        function addToCart() {
+            if (!currentProduct) return;
+            
+            const quantity = parseInt(document.getElementById('quantityInput').value);
+            const existingItem = cartItems.find(item => item.name === currentProduct.name);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cartItems.push({
+                    ...currentProduct,
+                    quantity: quantity
+                });
+            }
+            
+            updateCartCount();
+            closeProductModal();
+            
+            // 성공 피드백
+            showToast('장바구니에 추가되었습니다!');
+        }
+
+        function updateCartCount() {
+            const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+            
+            if (totalItems > 0) {
+                document.querySelector('.cart-count').style.display = 'flex';
+            } else {
+                document.querySelector('.cart-count').style.display = 'none';
+            }
+        }
+
+        function toggleCart() {
+            if (cartItems.length === 0) {
+                showToast('장바구니가 비어있습니다.');
+                return;
+            }
+            
+            // 장바구니 내용 표시 (간단한 alert로 대체)
+            let cartContent = '장바구니 내용:\n\n';
+            let total = 0;
+            
+            cartItems.forEach(item => {
+                const price = parseInt(item.price.replace(/,/g, ''));
+                const itemTotal = price * item.quantity;
+                total += itemTotal;
+                
+                cartContent += `${item.name} x ${item.quantity} = ${itemTotal.toLocaleString()}원\n`;
+            });
+            
+            cartContent += `\n총 금액: ${total.toLocaleString()}원`;
+            alert(cartContent);
+        }
+
+        // 토스트 메시지
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: rgba(180, 140, 86, 0.9);
+                color: white;
+                padding: 12px 20px;
+                border-radius: 8px;
+                z-index: 1000;
+                font-size: 14px;
+                animation: slideInRight 0.3s ease;
+            `;
+            toast.textContent = message;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 2000);
+        }
+
+        // 키보드 이벤트
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (document.getElementById('productModal').classList.contains('active')) {
+                    closeProductModal();
+                }
+            }
+        });
+
+        // 모달 외부 클릭 시 닫기
+        document.getElementById('productModal').addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-overlay')) {
+                closeProductModal();
+            }
+        });
+
+        // 수량 입력 검증
+        document.getElementById('quantityInput').addEventListener('change', function() {
+            const value = parseInt(this.value);
+            if (isNaN(value) || value < 1) {
+                this.value = 1;
+            } else if (value > 10) {
+                this.value = 10;
+            }
+        });
+
+        // 애니메이션 CSS 추가
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // 초기화
+        updateCartCount();
+    </script>
+</body>
+</html>
